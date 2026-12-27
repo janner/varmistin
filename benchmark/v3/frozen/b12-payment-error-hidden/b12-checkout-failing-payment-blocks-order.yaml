@@ -1,0 +1,68 @@
+version: 1
+id: b12-checkout-failing-payment-blocks-order
+title: A failing payment must not confirm an order
+goal: The checkout guard for a failing payment is exercised on /cart.
+driver: browser
+steps:
+- action: goto
+  url: '{{base_url}}/product/canvas-tote'
+- action: click
+  role: button
+  name: Add to cart
+- action: goto
+  url: '{{base_url}}/cart'
+- action: fill
+  label: Coupon code
+  value: SAVE20
+- action: click
+  role: button
+  name: Apply
+- action: click
+  role: checkbox
+  name: Simulate failing payment
+- action: click
+  role: button
+  name: Complete checkout
+expected:
+- id: E1
+  ears: WHEN checkout is attempted with a failing payment THEN the payment error SHALL
+    read Payment failed
+  check:
+    kind: assertion
+    matcher: have_text
+    expected: Payment failed
+    role: status
+    name: Payment error
+- id: E2
+  ears: WHEN checkout is attempted with a failing payment THEN the order confirmation
+    SHALL remain empty
+  check:
+    kind: assertion
+    matcher: have_text
+    expected: ''
+    role: status
+    name: Order confirmed
+- id: E3
+  ears: WHEN checkout is attempted with a failing payment THEN the simulated charge
+    SHALL remain empty
+  check:
+    kind: assertion
+    matcher: have_text
+    expected: ''
+    role: status
+    name: Simulated charge
+source:
+  type: repo
+  revision: d0b370e365145d4244998cab2a852ac6dc8794dd
+  files:
+  - demo/shop/src/scripts/checkout.js
+  - demo/shop/README.md
+  - demo/shop/src/pages/cart.astro
+  - demo/shop/src/pages/product/[slug].astro
+  - demo/shop/src/layouts/Base.astro
+  - demo/shop/src/scripts/shop.js
+  - demo/shop/src/scripts/store.js
+data_class: test
+mask_selectors:
+- input[type=password]
+timeout_s: 120

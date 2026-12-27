@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Cart">
+  <h1>Cart</h1>
+  <ul id="items" aria-label="Items"></ul>
+  <div role="status" aria-label="Subtotal"></div>
+  <div role="status" aria-label="Discount"></div>
+  <div role="status" aria-label="Order total"></div>
+  <label for="coupon">Coupon code</label>
+  <input id="coupon" aria-label="Coupon code" />
+  <button id="apply">Apply</button>
+  <div role="status" aria-label="Coupon error"></div>
+  <button id="express">Add express shipping</button>
+  <div role="status" aria-label="Shipping"></div>
+  <div role="status" aria-label="Invoice total"></div>
+  <label for="name">Full name</label>
+  <input id="name" value="Test User" />
+  <div role="status" aria-label="Form error"></div>
+  <label for="fail">Simulate failing payment</label>
+  <input type="checkbox" id="fail" />
+  <div role="status" aria-label="Payment error"></div>
+  <button id="checkout">Complete checkout</button>
+  <div role="status" aria-label="Simulated charge"></div>
+  <div role="status" aria-label="Order confirmed"></div>
+  <script>
+    import { initCart } from '../scripts/shop.js';
+    initCart();
+  </script>
+</Base>

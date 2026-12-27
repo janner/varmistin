@@ -1,0 +1,16 @@
+---
+const { title = 'Demo shop' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+    <p><a href="/cart">Cart</a></p>
+  </body>
+</html>

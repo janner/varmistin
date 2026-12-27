@@ -1,0 +1,61 @@
+version: 1
+id: b06-orders-list-only-signed-in-user
+title: Signed-in user sees only their own orders
+goal: Verify /orders lists only the signed-in user's orders and reports the correct
+  count.
+driver: browser
+steps:
+- action: goto
+  url: '{{base_url}}/login'
+- action: fill
+  label: Email
+  value: alice@example.test
+- action: fill
+  label: Password
+  value: alicepass
+- action: click
+  role: button
+  name: Sign in
+- action: goto
+  url: '{{base_url}}/orders'
+expected:
+- id: E1
+  ears: WHEN Alice signs in and opens /orders THEN the orders status SHALL show 1
+    order
+  check:
+    kind: assertion
+    matcher: have_text
+    expected: 1 order
+    role: status
+    name: Orders shown
+- id: E2
+  ears: WHEN Alice signs in and opens /orders THEN the order list SHALL contain O-1001
+    Alice Example $80.00
+  check:
+    kind: assertion
+    matcher: have_text
+    expected: O-1001 Alice Example $80.00
+    role: listitem
+    name: O-1001 Alice Example $80.00
+- id: E3
+  ears: WHEN Alice signs in and opens /orders THEN the order list SHALL NOT contain
+    Bob's O-1002
+  check:
+    kind: assertion
+    matcher: have_text
+    expected: O-1002 Bob Example $25.00
+    role: listitem
+    name: O-1002 Bob Example $25.00
+mask_selectors:
+- input[type=password]
+source:
+  type: repo
+  revision: 55bc79769447e32c4b33483bc9460b65bc24363f
+  files:
+  - demo/shop/src/scripts/orders.js
+  - demo/shop/README.md
+  - demo/shop/src/pages/orders.astro
+  - demo/shop/src/layouts/Base.astro
+  - demo/shop/src/scripts/store.js
+data_class: test
+timeout_s: 120

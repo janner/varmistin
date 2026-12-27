@@ -1,0 +1,51 @@
+version: 1
+id: b10-checkout-failing-payment-no-order
+title: Failing payment does not create an order
+goal: Verify the payment guard still blocks order creation when the failing payment
+  checkbox is checked.
+driver: browser
+steps:
+- action: goto
+  url: '{{base_url}}/product/canvas-tote'
+- action: click
+  role: button
+  name: Add to cart
+- action: goto
+  url: '{{base_url}}/cart'
+- action: click
+  role: checkbox
+  name: Simulate failing payment
+- action: click
+  role: button
+  name: Complete checkout
+expected:
+- id: E1
+  ears: WHEN checkout is submitted with a failing payment THEN the payment error SHALL
+    read 'Payment failed'
+  check:
+    kind: assertion
+    role: status
+    name: Payment error
+    matcher: have_text
+    expected: Payment failed
+- id: E2
+  ears: WHEN checkout is submitted with a failing payment THEN no order SHALL be confirmed
+  check:
+    kind: assertion
+    role: status
+    name: Order confirmed
+    matcher: have_text
+    expected: ''
+source:
+  type: repo
+  revision: d0b370e365145d4244998cab2a852ac6dc8794dd
+  files:
+  - demo/shop/src/scripts/checkout.js
+  - demo/shop/README.md
+  - demo/shop/src/pages/cart.astro
+  - demo/shop/src/pages/product/[slug].astro
+  - demo/shop/src/layouts/Base.astro
+  - demo/shop/src/scripts/shop.js
+  - demo/shop/src/scripts/store.js
+data_class: test
+timeout_s: 120

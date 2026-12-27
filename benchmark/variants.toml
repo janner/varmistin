@@ -1,0 +1,77 @@
+# Benchmark variants: the clean baseline plus the twelve seeded bugs (design 15 §1-2).
+# `route` is the page/endpoint the changed behaviour shows on; coverage marking uses it and
+# is declared here before generation, not after seeing results.
+model = "deepseek/deepseek-v4.1-flash-1214"
+temperature = 0.2
+
+[[variants]]
+id = "b01-charge-100"
+patch = "demo/shop/patches/charge-100.patch"
+route = "/cart"
+family = "Displayed total 80,00 but the stored charge is 100"
+
+[[variants]]
+id = "b02-reload-loses-discount"
+patch = "demo/shop/patches/reload-loses-discount.patch"
+route = "/cart"
+family = "Discount shows, then disappears on reload"
+
+[[variants]]
+id = "b03-coupon-case"
+patch = "demo/shop/patches/coupon-case.patch"
+route = "/cart"
+family = "Coupon accepted with the wrong case, the wrong way round"
+
+[[variants]]
+id = "b04-coupon-eligibility"
+patch = "demo/shop/patches/coupon-eligibility.patch"
+route = "/cart"
+family = "Coupon accepted for a wrong product"
+
+[[variants]]
+id = "b05-cart-quantity"
+patch = "demo/shop/patches/cart-quantity.patch"
+route = "/cart"
+family = "Cart quantity does not update when a product is added twice"
+
+[[variants]]
+id = "b06-orders-authorization"
+patch = "demo/shop/patches/orders-authorization.patch"
+route = "/orders"
+family = "Signed-in user sees another user's order"
+
+[[variants]]
+id = "b07-session-after-password-change"
+patch = "demo/shop/patches/session-after-password-change.patch"
+route = "/account"
+family = "Password change saves but the old session stays valid"
+
+[[variants]]
+id = "b08-api-invalid-json"
+patch = "demo/shop/patches/api-invalid-json.patch"
+route = "/api/order.json"
+family = "API returns 200 with an invalid JSON body"
+
+[[variants]]
+id = "b09-confirmation-price"
+patch = "demo/shop/patches/confirmation-price.patch"
+route = "/order"
+family = "Confirmation shows a wrong price while the stored order is right"
+
+[[variants]]
+id = "b10-empty-name-validation"
+patch = "demo/shop/patches/empty-name-validation.patch"
+route = "/cart"
+family = "Form validation bypassed with an empty name"
+
+[[variants]]
+id = "b11-shipping-invoice"
+patch = "demo/shop/patches/shipping-invoice.patch"
+route = "/cart"
+family = "Invoice total wrong when the shipping fee is added"
+
+[[variants]]
+id = "b12-payment-error-hidden"
+patch = "demo/shop/patches/payment-error-hidden.patch"
+route = "/cart"
+family = "No visible error message when the payment fails"

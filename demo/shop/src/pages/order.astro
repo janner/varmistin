@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Order">
+  <h1>Order confirmation</h1>
+  <div role="status" aria-label="Order confirmed"></div>
+  <div role="status" aria-label="Ordered by"></div>
+  <div role="status" aria-label="Order total"></div>
+  <script>
+    import '../scripts/confirmation.js';
+  </script>
+</Base>

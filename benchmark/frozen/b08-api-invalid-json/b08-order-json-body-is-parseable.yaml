@@ -1,0 +1,36 @@
+version: 1
+id: b08-order-json-body-is-parseable
+title: Order JSON endpoint never returns an unparseable body
+goal: A client must never receive a 200 response whose body is truncated JSON; the
+  error path must stay a well-formed JSON document.
+driver: http
+steps:
+- action: request
+  method: GET
+  path: /api/order.json
+  json: null
+expected:
+- id: E1
+  ears: WHEN a client requests GET /api/order.json THEN the response SHALL NOT be
+    a 200 with a body that cannot be parsed as JSON
+  check:
+    kind: http
+    method: GET
+    path: /api/order.json
+    status: 400
+- id: E2
+  ears: WHEN a client requests GET /api/order.json THEN the response SHALL contain
+    a JSON error field rather than a partial order object
+  check:
+    kind: http
+    method: GET
+    path: /api/order.json
+    json_path: error
+    expected: invalid order payload
+source:
+  type: repo
+  revision: 1dfbd9b5ac5f379b59c870b135c3b66ce28e1245
+  files:
+  - demo/shop/src/pages/api/order.json.ts
+data_class: test
+timeout_s: 120

@@ -1,0 +1,1302 @@
+{
+  "schema": "varmistin.benchmark.generate.v3",
+  "generated_at": "2026-12-24T13:15:56Z",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "temperature": 0.2,
+  "prompt_version": "6",
+  "prompt_sha256": "sha256:12be0a3d21cd00a5bb57022baf4162c377e38ad35b9abe4de300b8c44548b982",
+  "base_gate_rule": "same verify run on the unmodified tree before the freeze",
+  "total_cost_eur": 0.003815,
+  "variants": {
+    "b01-charge-100": {
+      "patch": "demo/shop/patches/charge-100.patch",
+      "route": "/cart",
+      "driver": "browser",
+      "target_route": "/cart",
+      "accepted": [
+        {
+          "id": "b01-checkout-charge-with-express-shipping",
+          "generated_id": "checkout-charge-with-express-shipping",
+          "path": "benchmark/v3/frozen/b01-charge-100/b01-checkout-charge-with-express-shipping.yaml",
+          "sha256": "sha256:9f816335b2a3a272f8318b253d9e693624fe50d842b109098c1de07311bc20cc",
+          "hits_route": true
+        },
+        {
+          "id": "b01-checkout-charge-two-totes-discount",
+          "generated_id": "checkout-charge-two-totes-discount",
+          "path": "benchmark/v3/frozen/b01-charge-100/b01-checkout-charge-two-totes-discount.yaml",
+          "sha256": "sha256:222e215027de3112fdba0f4e74ea2532b68ca8dd6fb9fe86cd4b02729a1130f4",
+          "hits_route": true
+        },
+        {
+          "id": "b01-checkout-failing-payment-no-charge",
+          "generated_id": "checkout-failing-payment-no-charge",
+          "path": "benchmark/v3/frozen/b01-charge-100/b01-checkout-failing-payment-no-charge.yaml",
+          "sha256": "sha256:10e22b046fd5c8bd520b0a6345426169bd7642812a105cdd2ecb07ffc0386beb",
+          "hits_route": true
+        }
+      ],
+      "rejected": [],
+      "corrections": [],
+      "unbacked": [],
+      "base_gate": {
+        "runs": [
+          {
+            "phase": "after-check",
+            "checked": [
+              {
+                "scenario": "checkout-charge-with-express-shipping",
+                "criterion": "E1",
+                "outcome": "bugs",
+                "observed": "$80.00",
+                "expected": "$85.00"
+              },
+              {
+                "scenario": "checkout-charge-with-express-shipping",
+                "criterion": "E2",
+                "outcome": "passed",
+                "observed": null,
+                "expected": "$85.00"
+              },
+              {
+                "scenario": "checkout-charge-with-express-shipping",
+                "criterion": "E3",
+                "outcome": "passed",
+                "observed": null,
+                "expected": "$85.00"
+              },
+              {
+                "scenario": "checkout-charge-two-totes-discount",
+                "criterion": "E1",
+                "outcome": "passed",
+                "observed": null,
+                "expected": "$180.00"
+              },
+              {
+                "scenario": "checkout-charge-two-totes-discount",
+                "criterion": "E2",
+                "outcome": "passed",
+                "observed": null,
+                "expected": "$180.00"
+              },
+              {
+                "scenario": "checkout-failing-payment-no-charge",
+                "criterion": "E1",
+                "outcome": "passed",
+                "observed": null,
+                "expected": "Payment failed"
+              },
+              {
+                "scenario": "checkout-failing-payment-no-charge",
+                "criterion": "E2",
+                "outcome": "bugs",
+                "observed": "",
+                "expected": "$0.00"
+              }
+            ],
+            "dropped": [
+              {
+                "scenario": "checkout-charge-with-express-shipping",
+                "criterion": "E1",
+                "outcome": "bugs",
+                "observed": "$80.00",
+                "expected": "$85.00",
+                "reason": "criterion does not pass on the clean base"
+              },
+              {
+                "scenario": "checkout-failing-payment-no-charge",
+                "criterion": "E2",
+                "outcome": "bugs",
+                "observed": "",
+                "expected": "$0.00",
+                "reason": "criterion does not pass on the clean base"
+              }
+            ]
+          }
+        ],
+        "checked": [
+          {
+            "scenario": "checkout-charge-with-express-shipping",
+            "criterion": "E1",
+            "outcome": "bugs",
+            "observed": "$80.00",
+            "expected": "$85.00"
+          },
+          {
+            "scenario": "checkout-charge-with-express-shipping",
+            "criterion": "E2",
+            "outcome": "passed",
+            "observed": null,
+            "expected": "$85.00"
+          },
+          {
+            "scenario": "checkout-charge-with-express-shipping",
+            "criterion": "E3",
+            "outcome": "passed",
+            "observed": null,
+            "expected": "$85.00"
+          },
+          {
+            "scenario": "checkout-charge-two-totes-discount",
+            "criterion": "E1",
+            "outcome": "passed",
+            "observed": null,
+            "expected": "$180.00"
+          },
+          {
+            "scenario": "checkout-charge-two-totes-discount",
+            "criterion": "E2",
+            "outcome": "passed",
+            "observed": null,
+            "expected": "$180.00"
+          },
+          {
+            "scenario": "checkout-failing-payment-no-charge",
+            "criterion": "E1",
+            "outcome": "passed",
+            "observed": null,
+            "expected": "Payment failed"
+          },
+          {
+            "scenario": "checkout-failing-payment-no-charge",
+            "criterion": "E2",
+            "outcome": "bugs",
+            "observed": "",
+            "expected": "$0.00"
+          }
+        ],
+        "dropped": [
+          {
+            "scenario": "checkout-charge-with-express-shipping",
+            "criterion": "E1",
+            "outcome": "bugs",
+            "observed": "$80.00",
+            "expected": "$85.00",
+            "reason": "criterion does not pass on the clean base"
+          },
+          {
+            "scenario": "checkout-failing-payment-no-charge",
+            "criterion": "E2",
+            "outcome": "bugs",
+            "observed": "",
+            "expected": "$0.00",
+            "reason": "criterion does not pass on the clean base"
+          }
+        ],
+        "rule": "same verify run on the unmodified tree before the freeze; a criterion that does not pass there is dropped, never re-valued (design 12 §2)"
+      },
+      "calls": 2,
+      "usage": {
+        "llm_calls": 2,
+        "input_tokens": 13373,
+        "output_tokens": 961,
+        "eur": 0.00033447
+      },
+      "error": null,
+      "coverage": true
+    },
+    "b02-reload-loses-discount": {
+      "patch": "demo/shop/patches/reload-loses-discount.patch",
+      "route": "/cart",
+      "driver": "browser",
+      "target_route": "/cart",
+      "accepted": [
+        {
+          "id": "b02-cart-discount-survives-reload",
+          "generated_id": "cart-discount-survives-reload",
+          "path": "benchmark/v3/frozen/b02-reload-loses-discount/b02-cart-discount-survives-reload.yaml",
+          "sha256": "sha256:bcce60c957561bac26a4edd08fd66da528c3053c4ae59b44819e74093451f5cf",
+          "hits_route": true
+        },
+        {
+          "id": "b02-cart-discount-survives-reload-with-shipping",
+          "generated_id": "cart-discount-survives-reload-with-shipping",
+          "path": "benchmark/v3/frozen/b02-reload-loses-discount/b02-cart-discount-survives-reload-with-shipping.yaml",
+          "sha256": "sha256:1ef8c1137eeb04da1a42dc200fde8868680f3defe0054322616c23e8d263479b",
+          "hits_route": true
+        }
+      ],
+      "rejected": [],
+      "corrections": [],
+      "unbacked": [],
+      "base_gate": {
+        "runs": [
+          {
+            "phase": "after-check",
+            "checked": [
+              {
+                "scenario": "cart-discount-survives-reload",
+                "criterion": "E1",
+                "outcome": "passed",
+                "observed": null,
+                "expected": "-$20.00"
+              },
+              {
+                "scenario": "cart-discount-survives-reload",
+                "criterion": "E2",
+                "outcome": "passed",
+                "observed": null,
+                "expected": "$80.00"
+              },
+              {
+                "scenario": "cart-discount-survives-reload-with-shipping",
+                "criterion": "E1",
+                "outcome": "passed",
+                "observed": null,
+                "expected": "$5.00"
+              },
+              {
+                "scenario": "cart-discount-survives-reload-with-shipping",
+                "criterion": "E2",
+                "outcome": "passed",
+                "observed": null,
+                "expected": "$85.00"
+              }
+            ],
+            "dropped": []
+          }
+        ],
+        "checked": [
+          {
+            "scenario": "cart-discount-survives-reload",
+            "criterion": "E1",
+            "outcome": "passed",
+            "observed": null,
+            "expected": "-$20.00"
+          },
+          {
+            "scenario": "cart-discount-survives-reload",
+            "criterion": "E2",
+            "outcome": "passed",
+            "observed": null,
+            "expected": "$80.00"
+          },
+          {
+            "scenario": "cart-discount-survives-reload-with-shipping",
+            "criterion": "E1",
+            "outcome": "passed",
+            "observed": null,
+            "expected": "$5.00"
+          },
+          {
+            "scenario": "cart-discount-survives-reload-with-shipping",
+            "criterion": "E2",
+            "outcome": "passed",
+            "observed": null,
+            "expected": "$85.00"
+          }
+        ],
+        "dropped": [],
+        "rule": "same verify run on the unmodified tree before the freeze; a criterion that does not pass there is dropped, never re-valued (design 12 §2)"
+      },
+      "calls": 2,
+      "usage": {
+        "llm_calls": 2,
+        "input_tokens": 12321,
+        "output_tokens": 1771,
+        "eur": 0.00038963
+      },
+      "error": null,
+      "coverage": true
+    },
+    "b03-coupon-case": {
+      "patch": "demo/shop/patches/coupon-case.patch",
+      "route": "/cart",
+      "driver": "browser",
+      "target_route": "/cart",
+      "accepted": [
+        {
+          "id": "b03-coupon-ineligible-notebook-only",
+          "generated_id": "coupon-ineligible-notebook-only",
+          "path": "benchmark/v3/frozen/b03-coupon-case/b03-coupon-ineligible-notebook-only.yaml",
+          "sha256": "sha256:2a6b6198aa9a21ef41db65426d660d1c5d1a8a7cbbdeeaa18baaa25ff716c4df",
+          "hits_route": true
+        }
+      ],
+      "rejected": [
+        {
+          "index": 0,
+          "id": "coupon-uppercase-save20-applies",
+          "problems": [
+            "L6: a validation change needs a negative or boundary criterion"
+          ]
+        },
+        {
+          "index": 1,
+          "id": "coupon-lowercase-save20-rejected",
+          "problems": [
+            "case: the change normalises case, so save20 is accepted, not rejected (E1 expects a rejection)"
+          ]
+        }
+      ],
+      "corrections": [],
+      "unbacked": [],
+      "base_gate": {
+        "runs": [
+          {
+            "phase": "after-check",
+            "checked": [
+              {
+                "scenario": "coupon-ineligible-notebook-only",
+                "criterion": "E1",
+                "outcome": "passed",
+                "observed": null,
+                "expected": "Coupon not eligible for these items"
+              },
+              {
+                "scenario": "coupon-ineligible-notebook-only",
+                "criterion": "E2",
+                "outcome": "passed",
+                "observed": null,
+                "expected": "$0.00"
+              }
+            ],
+            "dropped": []
+          }
+        ],
+        "checked": [
+          {
+            "scenario": "coupon-ineligible-notebook-only",
+            "criterion": "E1",
+            "outcome": "passed",
+            "observed": null,
+            "expected": "Coupon not eligible for these items"
+          },
+          {
+            "scenario": "coupon-ineligible-notebook-only",
+            "criterion": "E2",
+            "outcome": "passed",
+            "observed": null,
+            "expected": "$0.00"
+          }
+        ],
+        "dropped": [],
+        "rule": "same verify run on the unmodified tree before the freeze; a criterion that does not pass there is dropped, never re-valued (design 12 §2)"
+      },
+      "calls": 2,
+      "usage": {
+        "llm_calls": 2,
+        "input_tokens": 11184,
+        "output_tokens": 1189,
+        "eur": 0.00031517
+      },
+      "error": null,
+      "coverage": true
+    },
+    "b04-coupon-eligibility": {
+      "patch": "demo/shop/patches/coupon-eligibility.patch",
+      "route": "/cart",
+      "driver": "browser",
+      "target_route": "/cart",
+      "accepted": [
+        {
+          "id": "b04-coupon-rejected-for-notebook-only-cart",
+          "generated_id": "coupon-rejected-for-notebook-only-cart",
+          "path": "benchmark/v3/frozen/b04-coupon-eligibility/b04-coupon-rejected-for-notebook-only-cart.yaml",
+          "sha256": "sha256:a45ae3bce8f1c1f90eb2a16520d281dda2bc8c759785743c8434a74a14fc4067",
+          "hits_route": true
+        },
+        {
+          "id": "b04-coupon-rejected-for-mixed-cart-without-tote",
+          "generated_id": "coupon-rejected-for-mixed-cart-without-tote",
+          "path": "benchmark/v3/frozen/b04-coupon-eligibility/b04-coupon-rejected-for-mixed-cart-without-tote.yaml",
+          "sha256": "sha256:7f668a6b4f86a64b2ebf453b29c852b89122a04573cef59f0f277c8d94aebcd3",
+          "hits_route": true
+        }
+      ],
+      "rejected": [],
+      "corrections": [],
+      "unbacked": [],
+      "base_gate": {
+        "runs": [
+          {
+            "phase": "after-check",
+            "checked": [
+              {
+                "scenario": "coupon-rejected-for-notebook-only-cart",
+                "criterion": "E1",
+                "outcome": "passed",
+                "observed": null,
+                "expected": "Coupon not eligible for these items"
+              },
+              {
+                "scenario": "coupon-rejected-for-notebook-only-cart",
+                "criterion": "E2",
+                "outcome": "passed",
+                "observed": null,
+                "expected": "$0.00"
+              },
+              {
+                "scenario": "coupon-rejected-for-notebook-only-cart",
+                "criterion": "E3",
+                "outcome": "passed",
+                "observed": null,
+                "expected": "$25.00"
+              },
+              {
+                "scenario": "coupon-rejected-for-mixed-cart-without-tote",
+                "criterion": "E1",
+                "outcome": "passed",
+                "observed": null,
+                "expected": "Coupon not eligible for these items"
+              },
+              {
+                "scenario": "coupon-rejected-for-mixed-cart-without-tote",
+                "criterion": "E2",
+                "outcome": "passed",
+                "observed": null,
+                "expected": "$0.00"
+              },
+              {
+                "scenario": "coupon-rejected-for-mixed-cart-without-tote",
+                "criterion": "E3",
+                "outcome": "passed",
+                "observed": null,
+                "expected": "$50.00"
+              }
+            ],
+            "dropped": []
+          }
+        ],
+        "checked": [
+          {
+            "scenario": "coupon-rejected-for-notebook-only-cart",
+            "criterion": "E1",
+            "outcome": "passed",
+            "observed": null,
+            "expected": "Coupon not eligible for these items"
+          },
+          {
+            "scenario": "coupon-rejected-for-notebook-only-cart",
+            "criterion": "E2",
+            "outcome": "passed",
+            "observed": null,
+            "expected": "$0.00"
+          },
+          {
+            "scenario": "coupon-rejected-for-notebook-only-cart",
+            "criterion": "E3",
+            "outcome": "passed",
+            "observed": null,
+            "expected": "$25.00"
+          },
+          {
+            "scenario": "coupon-rejected-for-mixed-cart-without-tote",
+            "criterion": "E1",
+            "outcome": "passed",
+            "observed": null,
+            "expected": "Coupon not eligible for these items"
+          },
+          {
+            "scenario": "coupon-rejected-for-mixed-cart-without-tote",
+            "criterion": "E2",
+            "outcome": "passed",
+            "observed": null,
+            "expected": "$0.00"
+          },
+          {
+            "scenario": "coupon-rejected-for-mixed-cart-without-tote",
+            "criterion": "E3",
+            "outcome": "passed",
+            "observed": null,
+            "expected": "$50.00"
+          }
+        ],
+        "dropped": [],
+        "rule": "same verify run on the unmodified tree before the freeze; a criterion that does not pass there is dropped, never re-valued (design 12 §2)"
+      },
+      "calls": 2,
+      "usage": {
+        "llm_calls": 2,
+        "input_tokens": 11803,
+        "output_tokens": 1059,
+        "eur": 0.0003146
+      },
+      "error": null,
+      "coverage": true
+    },
+    "b05-cart-quantity": {
+      "patch": "demo/shop/patches/cart-quantity.patch",
+      "route": "/cart",
+      "driver": "browser",
+      "target_route": "/cart",
+      "accepted": [
+        {
+          "id": "b05-cart-quantity-increments-on-repeat-add",
+          "generated_id": "cart-quantity-increments-on-repeat-add",
+          "path": "benchmark/v3/frozen/b05-cart-quantity/b05-cart-quantity-increments-on-repeat-add.yaml",
+          "sha256": "sha256:c6e1f04f92c1d8db07f5df607a56d9cd438197a228acebea38b0e9ad4f30a23b",
+          "hits_route": true
+        },
+        {
+          "id": "b05-notebook-quantity-increments-on-repeat-add",
+          "generated_id": "notebook-quantity-increments-on-repeat-add",
+          "path": "benchmark/v3/frozen/b05-cart-quantity/b05-notebook-quantity-increments-on-repeat-add.yaml",
+          "sha256": "sha256:fac84c5bb1428ab310d1a1005803ee20197d98acae49635adb0e1d0f696f49eb",
+          "hits_route": true
+        }
+      ],
+      "rejected": [],
+      "corrections": [],
+      "unbacked": [],
+      "base_gate": {
+        "runs": [
+          {
+            "phase": "after-check",
+            "checked": [
+              {
+                "scenario": "cart-quantity-increments-on-repeat-add",
+                "criterion": "E1",
+                "outcome": "passed",
+                "observed": null,
+                "expected": "$200.00"
+              },
+              {
+                "scenario": "cart-quantity-increments-on-repeat-add",
+                "criterion": "E2",
+                "outcome": "passed",
+                "observed": null,
+                "expected": "$200.00"
+              },
+              {
+                "scenario": "notebook-quantity-increments-on-repeat-add",
+                "criterion": "E1",
+                "outcome": "passed",
+                "observed": null,
+                "expected": "$50.00"
+              },
+              {
+                "scenario": "notebook-quantity-increments-on-repeat-add",
+                "criterion": "E2",
+                "outcome": "passed",
+                "observed": null,
+                "expected": "$50.00"
+              }
+            ],
+            "dropped": []
+          }
+        ],
+        "checked": [
+          {
+            "scenario": "cart-quantity-increments-on-repeat-add",
+            "criterion": "E1",
+            "outcome": "passed",
+            "observed": null,
+            "expected": "$200.00"
+          },
+          {
+            "scenario": "cart-quantity-increments-on-repeat-add",
+            "criterion": "E2",
+            "outcome": "passed",
+            "observed": null,
+            "expected": "$200.00"
+          },
+          {
+            "scenario": "notebook-quantity-increments-on-repeat-add",
+            "criterion": "E1",
+            "outcome": "passed",
+            "observed": null,
+            "expected": "$50.00"
+          },
+          {
+            "scenario": "notebook-quantity-increments-on-repeat-add",
+            "criterion": "E2",
+            "outcome": "passed",
+            "observed": null,
+            "expected": "$50.00"
+          }
+        ],
+        "dropped": [],
+        "rule": "same verify run on the unmodified tree before the freeze; a criterion that does not pass there is dropped, never re-valued (design 12 §2)"
+      },
+      "calls": 2,
+      "usage": {
+        "llm_calls": 2,
+        "input_tokens": 13589,
+        "output_tokens": 1209,
+        "eur": 0.00036126
+      },
+      "error": null,
+      "coverage": true
+    },
+    "b06-orders-authorization": {
+      "patch": "demo/shop/patches/orders-authorization.patch",
+      "route": "/orders",
+      "driver": "browser",
+      "target_route": "/orders",
+      "accepted": [
+        {
+          "id": "b06-orders-list-only-signed-in-user",
+          "generated_id": "orders-list-only-signed-in-user",
+          "path": "benchmark/v3/frozen/b06-orders-authorization/b06-orders-list-only-signed-in-user.yaml",
+          "sha256": "sha256:85f2c6768978eb72acf2a3129ade2ee864b121c061f2459048b6acce2ea05b1e",
+          "hits_route": true
+        }
+      ],
+      "rejected": [],
+      "corrections": [],
+      "unbacked": [],
+      "base_gate": {
+        "runs": [
+          {
+            "phase": "after-check",
+            "checked": [
+              {
+                "scenario": "orders-list-only-signed-in-user",
+                "criterion": "E1",
+                "outcome": "passed",
+                "observed": null,
+                "expected": "1 order"
+              },
+              {
+                "scenario": "orders-list-only-signed-in-user",
+                "criterion": "E2",
+                "outcome": "bugs",
+                "observed": null,
+                "expected": "O-1001 Alice Example $80.00"
+              }
+            ],
+            "dropped": [
+              {
+                "scenario": "orders-list-only-signed-in-user",
+                "criterion": "E2",
+                "outcome": "bugs",
+                "observed": null,
+                "expected": "O-1001 Alice Example $80.00",
+                "reason": "criterion does not pass on the clean base"
+              }
+            ]
+          }
+        ],
+        "checked": [
+          {
+            "scenario": "orders-list-only-signed-in-user",
+            "criterion": "E1",
+            "outcome": "passed",
+            "observed": null,
+            "expected": "1 order"
+          },
+          {
+            "scenario": "orders-list-only-signed-in-user",
+            "criterion": "E2",
+            "outcome": "bugs",
+            "observed": null,
+            "expected": "O-1001 Alice Example $80.00"
+          }
+        ],
+        "dropped": [
+          {
+            "scenario": "orders-list-only-signed-in-user",
+            "criterion": "E2",
+            "outcome": "bugs",
+            "observed": null,
+            "expected": "O-1001 Alice Example $80.00",
+            "reason": "criterion does not pass on the clean base"
+          }
+        ],
+        "rule": "same verify run on the unmodified tree before the freeze; a criterion that does not pass there is dropped, never re-valued (design 12 §2)"
+      },
+      "calls": 2,
+      "usage": {
+        "llm_calls": 2,
+        "input_tokens": 11772,
+        "output_tokens": 847,
+        "eur": 0.00029453
+      },
+      "error": null,
+      "coverage": true
+    },
+    "b07-session-after-password-change": {
+      "patch": "demo/shop/patches/session-after-password-change.patch",
+      "route": "/account",
+      "driver": "browser",
+      "target_route": "/account",
+      "accepted": [
+        {
+          "id": "b07-account-password-change-signs-out",
+          "generated_id": "account-password-change-signs-out",
+          "path": "benchmark/v3/frozen/b07-session-after-password-change/b07-account-password-change-signs-out.yaml",
+          "sha256": "sha256:e97fbb3d40e9a29d94f5a4a2990e244d0d300faeb1d0c0de42e8e654e7732893",
+          "hits_route": true
+        },
+        {
+          "id": "b07-account-password-change-persists-signed-out",
+          "generated_id": "account-password-change-persists-signed-out",
+          "path": "benchmark/v3/frozen/b07-session-after-password-change/b07-account-password-change-persists-signed-out.yaml",
+          "sha256": "sha256:c2dc78f7f6cf410c5709afc32e171c55f9d89ce30539f555d46e5cc610e3ffed",
+          "hits_route": true
+        }
+      ],
+      "rejected": [],
+      "corrections": [],
+      "unbacked": [],
+      "base_gate": {
+        "runs": [
+          {
+            "phase": "after-check",
+            "checked": [
+              {
+                "scenario": "account-password-change-signs-out",
+                "criterion": "E1",
+                "outcome": "passed",
+                "observed": null,
+                "expected": "Signed out"
+              },
+              {
+                "scenario": "account-password-change-persists-signed-out",
+                "criterion": "E1",
+                "outcome": "passed",
+                "observed": null,
+                "expected": "Signed out"
+              }
+            ],
+            "dropped": []
+          }
+        ],
+        "checked": [
+          {
+            "scenario": "account-password-change-signs-out",
+            "criterion": "E1",
+            "outcome": "passed",
+            "observed": null,
+            "expected": "Signed out"
+          },
+          {
+            "scenario": "account-password-change-persists-signed-out",
+            "criterion": "E1",
+            "outcome": "passed",
+            "observed": null,
+            "expected": "Signed out"
+          }
+        ],
+        "dropped": [],
+        "rule": "same verify run on the unmodified tree before the freeze; a criterion that does not pass there is dropped, never re-valued (design 12 §2)"
+      },
+      "calls": 2,
+      "usage": {
+        "llm_calls": 2,
+        "input_tokens": 10806,
+        "output_tokens": 933,
+        "eur": 0.00028466
+      },
+      "error": null,
+      "coverage": true
+    },
+    "b08-api-invalid-json": {
+      "patch": "demo/shop/patches/api-invalid-json.patch",
+      "route": "/api/order.json",
+      "driver": "http",
+      "target_route": null,
+      "accepted": [
+        {
+          "id": "b08-order-json-invalid-payload-400",
+          "generated_id": "order-json-invalid-payload-400",
+          "path": "benchmark/v3/frozen/b08-api-invalid-json/b08-order-json-invalid-payload-400.yaml",
+          "sha256": "sha256:0e87b871dc1bd176007ebc357a2a1cfdd49ead61d86279d766cf8ebd3c269c25",
+          "hits_route": true
+        }
+      ],
+      "rejected": [],
+      "corrections": [],
+      "unbacked": [],
+      "base_gate": {
+        "runs": [
+          {
+            "phase": "after-check",
+            "checked": [
+              {
+                "scenario": "order-json-invalid-payload-400",
+                "criterion": "E1",
+                "outcome": "passed",
+                "observed": "status 400",
+                "expected": null
+              },
+              {
+                "scenario": "order-json-invalid-payload-400",
+                "criterion": "E2",
+                "outcome": "passed",
+                "observed": "status 400; error='invalid order payload'",
+                "expected": "invalid order payload"
+              }
+            ],
+            "dropped": []
+          }
+        ],
+        "checked": [
+          {
+            "scenario": "order-json-invalid-payload-400",
+            "criterion": "E1",
+            "outcome": "passed",
+            "observed": "status 400",
+            "expected": null
+          },
+          {
+            "scenario": "order-json-invalid-payload-400",
+            "criterion": "E2",
+            "outcome": "passed",
+            "observed": "status 400; error='invalid order payload'",
+            "expected": "invalid order payload"
+          }
+        ],
+        "dropped": [],
+        "rule": "same verify run on the unmodified tree before the freeze; a criterion that does not pass there is dropped, never re-valued (design 12 §2)"
+      },
+      "calls": 2,
+      "usage": {
+        "llm_calls": 2,
+        "input_tokens": 10011,
+        "output_tokens": 592,
+        "eur": 0.00023867
+      },
+      "error": null,
+      "coverage": true
+    },
+    "b09-confirmation-price": {
+      "patch": "demo/shop/patches/confirmation-price.patch",
+      "route": "/order",
+      "driver": "browser",
+      "target_route": "/order",
+      "accepted": [
+        {
+          "id": "b09-confirmation-total-uses-discounted-order-total",
+          "generated_id": "confirmation-total-uses-discounted-order-total",
+          "path": "benchmark/v3/frozen/b09-confirmation-price/b09-confirmation-total-uses-discounted-order-total.yaml",
+          "sha256": "sha256:34957d7be3f65e3c310e922fc0b75879f2fccbd6315b2773a28d32833092261c",
+          "hits_route": true
+        },
+        {
+          "id": "b09-confirmation-total-without-discount",
+          "generated_id": "confirmation-total-without-discount",
+          "path": "benchmark/v3/frozen/b09-confirmation-price/b09-confirmation-total-without-discount.yaml",
+          "sha256": "sha256:4a2580c5be457f08993cc4ee4ba9eb8be2ec36f7d2ce6928ffb911a9fdb9d801",
+          "hits_route": true
+        }
+      ],
+      "rejected": [
+        {
+          "index": 0,
+          "id": "confirmation-total-uses-discounted-order-total",
+          "problems": [
+            "route: the changed code renders on /order, but no goto step opens /order"
+          ]
+        },
+        {
+          "index": 1,
+          "id": "confirmation-total-without-discount",
+          "problems": [
+            "route: the changed code renders on /order, but no goto step opens /order"
+          ]
+        }
+      ],
+      "corrections": [],
+      "unbacked": [],
+      "base_gate": {
+        "runs": [
+          {
+            "phase": "after-check",
+            "checked": [
+              {
+                "scenario": "confirmation-total-uses-discounted-order-total",
+                "criterion": "E1",
+                "outcome": "passed",
+                "observed": null,
+                "expected": "$80.00"
+              },
+              {
+                "scenario": "confirmation-total-uses-discounted-order-total",
+                "criterion": "E2",
+                "outcome": "passed",
+                "observed": null,
+                "expected": "Order confirmed"
+              },
+              {
+                "scenario": "confirmation-total-without-discount",
+                "criterion": "E1",
+                "outcome": "passed",
+                "observed": null,
+                "expected": "$100.00"
+              },
+              {
+                "scenario": "confirmation-total-without-discount",
+                "criterion": "E2",
+                "outcome": "passed",
+                "observed": null,
+                "expected": "Order confirmed"
+              }
+            ],
+            "dropped": []
+          }
+        ],
+        "checked": [
+          {
+            "scenario": "confirmation-total-uses-discounted-order-total",
+            "criterion": "E1",
+            "outcome": "passed",
+            "observed": null,
+            "expected": "$80.00"
+          },
+          {
+            "scenario": "confirmation-total-uses-discounted-order-total",
+            "criterion": "E2",
+            "outcome": "passed",
+            "observed": null,
+            "expected": "Order confirmed"
+          },
+          {
+            "scenario": "confirmation-total-without-discount",
+            "criterion": "E1",
+            "outcome": "passed",
+            "observed": null,
+            "expected": "$100.00"
+          },
+          {
+            "scenario": "confirmation-total-without-discount",
+            "criterion": "E2",
+            "outcome": "passed",
+            "observed": null,
+            "expected": "Order confirmed"
+          }
+        ],
+        "dropped": [],
+        "rule": "same verify run on the unmodified tree before the freeze; a criterion that does not pass there is dropped, never re-valued (design 12 §2)"
+      },
+      "calls": 2,
+      "usage": {
+        "llm_calls": 2,
+        "input_tokens": 10017,
+        "output_tokens": 1246,
+        "eur": 0.00029894
+      },
+      "error": null,
+      "coverage": true
+    },
+    "b10-empty-name-validation": {
+      "patch": "demo/shop/patches/empty-name-validation.patch",
+      "route": "/cart",
+      "driver": "browser",
+      "target_route": "/cart",
+      "accepted": [
+        {
+          "id": "b10-checkout-whitespace-name-rejected",
+          "generated_id": "checkout-whitespace-name-rejected",
+          "path": "benchmark/v3/frozen/b10-empty-name-validation/b10-checkout-whitespace-name-rejected.yaml",
+          "sha256": "sha256:1eec1972e69f7566e95abc8b9400ad9d2e1597c172b350d1d2e28a619af717b0",
+          "hits_route": true
+        },
+        {
+          "id": "b10-checkout-failing-payment-no-order",
+          "generated_id": "checkout-failing-payment-no-order",
+          "path": "benchmark/v3/frozen/b10-empty-name-validation/b10-checkout-failing-payment-no-order.yaml",
+          "sha256": "sha256:3e380ecf821df00a5132332de22ee8ef702093f2e328b5aae3b479701e392dd3",
+          "hits_route": true
+        }
+      ],
+      "rejected": [
+        {
+          "index": 0,
+          "id": "checkout-empty-name-rejected",
+          "problems": [
+            "L2: E2 asserts the value the scenario itself fills in"
+          ]
+        }
+      ],
+      "corrections": [],
+      "unbacked": [],
+      "base_gate": {
+        "runs": [
+          {
+            "phase": "after-check",
+            "checked": [
+              {
+                "scenario": "checkout-whitespace-name-rejected",
+                "criterion": "E1",
+                "outcome": "passed",
+                "observed": null,
+                "expected": "Name is required"
+              },
+              {
+                "scenario": "checkout-whitespace-name-rejected",
+                "criterion": "E2",
+                "outcome": "passed",
+                "observed": null,
+                "expected": ""
+              },
+              {
+                "scenario": "checkout-failing-payment-no-order",
+                "criterion": "E1",
+                "outcome": "passed",
+                "observed": null,
+                "expected": "Payment failed"
+              },
+              {
+                "scenario": "checkout-failing-payment-no-order",
+                "criterion": "E2",
+                "outcome": "passed",
+                "observed": null,
+                "expected": ""
+              }
+            ],
+            "dropped": []
+          }
+        ],
+        "checked": [
+          {
+            "scenario": "checkout-whitespace-name-rejected",
+            "criterion": "E1",
+            "outcome": "passed",
+            "observed": null,
+            "expected": "Name is required"
+          },
+          {
+            "scenario": "checkout-whitespace-name-rejected",
+            "criterion": "E2",
+            "outcome": "passed",
+            "observed": null,
+            "expected": ""
+          },
+          {
+            "scenario": "checkout-failing-payment-no-order",
+            "criterion": "E1",
+            "outcome": "passed",
+            "observed": null,
+            "expected": "Payment failed"
+          },
+          {
+            "scenario": "checkout-failing-payment-no-order",
+            "criterion": "E2",
+            "outcome": "passed",
+            "observed": null,
+            "expected": ""
+          }
+        ],
+        "dropped": [],
+        "rule": "same verify run on the unmodified tree before the freeze; a criterion that does not pass there is dropped, never re-valued (design 12 §2)"
+      },
+      "calls": 2,
+      "usage": {
+        "llm_calls": 2,
+        "input_tokens": 12857,
+        "output_tokens": 1153,
+        "eur": 0.00034264
+      },
+      "error": null,
+      "coverage": true
+    },
+    "b11-shipping-invoice": {
+      "patch": "demo/shop/patches/shipping-invoice.patch",
+      "route": "/cart",
+      "driver": "browser",
+      "target_route": "/cart",
+      "accepted": [
+        {
+          "id": "b11-invoice-total-includes-express-shipping",
+          "generated_id": "invoice-total-includes-express-shipping",
+          "path": "benchmark/v3/frozen/b11-shipping-invoice/b11-invoice-total-includes-express-shipping.yaml",
+          "sha256": "sha256:6ebf0322aec414a3b42aab949d7eb0293b99cebac57117db2e5f9bd70f543baf",
+          "hits_route": true
+        },
+        {
+          "id": "b11-invoice-total-without-discount-includes-shipping",
+          "generated_id": "invoice-total-without-discount-includes-shipping",
+          "path": "benchmark/v3/frozen/b11-shipping-invoice/b11-invoice-total-without-discount-includes-shipping.yaml",
+          "sha256": "sha256:19aa95ce1bc5ae2a29399859630ebc565348ff1d5f73dedbf3f4ec88497ea998",
+          "hits_route": true
+        }
+      ],
+      "rejected": [],
+      "corrections": [],
+      "unbacked": [],
+      "base_gate": {
+        "runs": [
+          {
+            "phase": "after-check",
+            "checked": [
+              {
+                "scenario": "invoice-total-includes-express-shipping",
+                "criterion": "E1",
+                "outcome": "passed",
+                "observed": null,
+                "expected": "$80.00"
+              },
+              {
+                "scenario": "invoice-total-includes-express-shipping",
+                "criterion": "E2",
+                "outcome": "passed",
+                "observed": null,
+                "expected": "$5.00"
+              },
+              {
+                "scenario": "invoice-total-includes-express-shipping",
+                "criterion": "E3",
+                "outcome": "passed",
+                "observed": null,
+                "expected": "$85.00"
+              },
+              {
+                "scenario": "invoice-total-without-discount-includes-shipping",
+                "criterion": "E1",
+                "outcome": "passed",
+                "observed": null,
+                "expected": "$100.00"
+              },
+              {
+                "scenario": "invoice-total-without-discount-includes-shipping",
+                "criterion": "E2",
+                "outcome": "passed",
+                "observed": null,
+                "expected": "$105.00"
+              }
+            ],
+            "dropped": []
+          }
+        ],
+        "checked": [
+          {
+            "scenario": "invoice-total-includes-express-shipping",
+            "criterion": "E1",
+            "outcome": "passed",
+            "observed": null,
+            "expected": "$80.00"
+          },
+          {
+            "scenario": "invoice-total-includes-express-shipping",
+            "criterion": "E2",
+            "outcome": "passed",
+            "observed": null,
+            "expected": "$5.00"
+          },
+          {
+            "scenario": "invoice-total-includes-express-shipping",
+            "criterion": "E3",
+            "outcome": "passed",
+            "observed": null,
+            "expected": "$85.00"
+          },
+          {
+            "scenario": "invoice-total-without-discount-includes-shipping",
+            "criterion": "E1",
+            "outcome": "passed",
+            "observed": null,
+            "expected": "$100.00"
+          },
+          {
+            "scenario": "invoice-total-without-discount-includes-shipping",
+            "criterion": "E2",
+            "outcome": "passed",
+            "observed": null,
+            "expected": "$105.00"
+          }
+        ],
+        "dropped": [],
+        "rule": "same verify run on the unmodified tree before the freeze; a criterion that does not pass there is dropped, never re-valued (design 12 §2)"
+      },
+      "calls": 2,
+      "usage": {
+        "llm_calls": 2,
+        "input_tokens": 12484,
+        "output_tokens": 622,
+        "eur": 0.00028693
+      },
+      "error": null,
+      "coverage": true
+    },
+    "b12-payment-error-hidden": {
+      "patch": "demo/shop/patches/payment-error-hidden.patch",
+      "route": "/cart",
+      "driver": "browser",
+      "target_route": "/cart",
+      "accepted": [
+        {
+          "id": "b12-checkout-failing-payment-blocks-order",
+          "generated_id": "checkout-failing-payment-blocks-order",
+          "path": "benchmark/v3/frozen/b12-payment-error-hidden/b12-checkout-failing-payment-blocks-order.yaml",
+          "sha256": "sha256:94db9c1e88aa34dc06d42120578e2087680c700d8784171ea36f2bbef8edae4e",
+          "hits_route": true
+        }
+      ],
+      "rejected": [
+        {
+          "index": 1,
+          "id": "checkout-empty-name-blocks-order",
+          "problems": [
+            "L2: E2 asserts the value the scenario itself fills in"
+          ]
+        },
+        {
+          "index": 2,
+          "id": "checkout-express-shipping-total",
+          "problems": [
+            "L6: a validation change needs a negative or boundary criterion"
+          ]
+        }
+      ],
+      "corrections": [],
+      "unbacked": [],
+      "base_gate": {
+        "runs": [
+          {
+            "phase": "after-check",
+            "checked": [
+              {
+                "scenario": "checkout-failing-payment-blocks-order",
+                "criterion": "E1",
+                "outcome": "passed",
+                "observed": null,
+                "expected": "Payment failed"
+              },
+              {
+                "scenario": "checkout-failing-payment-blocks-order",
+                "criterion": "E2",
+                "outcome": "passed",
+                "observed": null,
+                "expected": ""
+              },
+              {
+                "scenario": "checkout-failing-payment-blocks-order",
+                "criterion": "E3",
+                "outcome": "passed",
+                "observed": null,
+                "expected": ""
+              }
+            ],
+            "dropped": []
+          }
+        ],
+        "checked": [
+          {
+            "scenario": "checkout-failing-payment-blocks-order",
+            "criterion": "E1",
+            "outcome": "passed",
+            "observed": null,
+            "expected": "Payment failed"
+          },
+          {
+            "scenario": "checkout-failing-payment-blocks-order",
+            "criterion": "E2",
+            "outcome": "passed",
+            "observed": null,
+            "expected": ""
+          },
+          {
+            "scenario": "checkout-failing-payment-blocks-order",
+            "criterion": "E3",
+            "outcome": "passed",
+            "observed": null,
+            "expected": ""
+          }
+        ],
+        "dropped": [],
+        "rule": "same verify run on the unmodified tree before the freeze; a criterion that does not pass there is dropped, never re-valued (design 12 §2)"
+      },
+      "calls": 2,
+      "usage": {
+        "llm_calls": 2,
+        "input_tokens": 12606,
+        "output_tokens": 1325,
+        "eur": 0.00035385
+      },
+      "error": null,
+      "coverage": true
+    }
+  }
+}

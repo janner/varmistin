@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="600" viewBox="0 0 1040 600"
+     font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <rect width="1040" height="600" fill="#fbfbfa"/>
+  <text x="24" y="34" font-size="19" font-weight="600" fill="#1d1d1b">Varmistin: one run, evidence first</text>
+  <text x="24" y="56" font-size="12" fill="#5b5b57">Design 10 §2. Every verdict points at a file on disk; a run without evidence is inconclusive, never passed.</text>
+
+  <!-- Surfaces -->
+  <rect x="24" y="84" width="176" height="180" rx="8" fill="#ffffff" stroke="#c9c9c4"/>
+  <text x="40" y="108" font-size="12" font-weight="600" fill="#1d1d1b">Surfaces</text>
+  <text x="40" y="132" font-size="11" fill="#3f3f3c">varmistin verify (CLI)</text>
+  <text x="40" y="152" font-size="11" fill="#3f3f3c">varmistin serve (JSON API)</text>
+  <text x="40" y="172" font-size="11" fill="#3f3f3c">MCP stdio server</text>
+  <text x="40" y="192" font-size="11" fill="#3f3f3c">pr-poll (PR comment)</text>
+  <text x="40" y="212" font-size="11" fill="#3f3f3c">cron / Hermes skill</text>
+  <text x="40" y="238" font-size="11" fill="#6b6b66">auth.yaml: reader / writer,</text>
+  <text x="40" y="254" font-size="11" fill="#6b6b66">repo ACL, 401 / 403</text>
+
+  <!-- Core pipeline -->
+  <rect x="232" y="84" width="250" height="180" rx="8" fill="#ffffff" stroke="#c9c9c4"/>
+  <text x="248" y="108" font-size="12" font-weight="600" fill="#1d1d1b">Inside one run</text>
+  <rect x="248" y="120" width="218" height="30" rx="5" fill="#eef3ee" stroke="#a9bfa9"/>
+  <text x="258" y="140" font-size="11" fill="#23351f">ChangeMap: diff, routes, related pages</text>
+  <rect x="248" y="158" width="218" height="30" rx="5" fill="#eef3ee" stroke="#a9bfa9"/>
+  <text x="258" y="178" font-size="11" fill="#23351f">Generator: LLM + schema + lint L1-L8</text>
+  <rect x="248" y="196" width="218" height="30" rx="5" fill="#eef3ee" stroke="#a9bfa9"/>
+  <text x="258" y="216" font-size="11" fill="#23351f">Judge: checks first, vision if visual</text>
+  <text x="248" y="250" font-size="10" fill="#6b6b66">openrouter · price table · audit.jsonl</text>
+
+  <!-- Sandbox -->
+  <rect x="514" y="84" width="288" height="262" rx="8" fill="#ffffff" stroke="#c9c9c4"/>
+  <text x="530" y="108" font-size="12" font-weight="600" fill="#1d1d1b">Docker sandbox (--internal, no egress)</text>
+  <rect x="530" y="120" width="256" height="58" rx="5" fill="#f6f2e8" stroke="#d8c89f"/>
+  <text x="542" y="140" font-size="11" fill="#3f3420">app container · /app read-only · /deps</text>
+  <text x="542" y="158" font-size="11" fill="#3f3420">start · ready URL · fixtures · selftest</text>
+  <text x="542" y="174" font-size="10" fill="#6b6250">setup runs only at env build (0 / run)</text>
+  <rect x="530" y="188" width="256" height="58" rx="5" fill="#f6f2e8" stroke="#d8c89f"/>
+  <text x="542" y="208" font-size="11" fill="#3f3420">runner: Playwright 1.66.1 · Chromium</text>
+  <text x="542" y="226" font-size="11" fill="#3f3420">browser · http · cli (docker exec)</text>
+  <text x="542" y="242" font-size="10" fill="#6b6250">secrets only on stdin, mask_selectors</text>
+  <rect x="530" y="256" width="256" height="72" rx="5" fill="#f4f4f2" stroke="#cdcdc8"/>
+  <text x="542" y="276" font-size="11" fill="#3f3f3c">evidence/</text>
+  <text x="542" y="294" font-size="10" fill="#6b6b66">screenshots · video.webm · video-short</text>
+  <text x="542" y="310" font-size="10" fill="#6b6b66">trace.zip · logs · http request/response</text>
+
+  <!-- Outputs -->
+  <rect x="830" y="84" width="186" height="262" rx="8" fill="#ffffff" stroke="#c9c9c4"/>
+  <text x="846" y="108" font-size="12" font-weight="600" fill="#1d1d1b">Outputs</text>
+  <text x="846" y="132" font-size="11" fill="#3f3f3c">result.json (outcome)</text>
+  <text x="846" y="152" font-size="11" fill="#3f3f3c">manifest.json (hashes)</text>
+  <text x="846" y="172" font-size="11" fill="#3f3f3c">fix-prompt.md</text>
+  <text x="846" y="192" font-size="11" fill="#3f3f3c">kanban handoff (opt-in)</text>
+  <text x="846" y="212" font-size="11" fill="#3f3f3c">UI: runs, evidence, handoffs</text>
+  <text x="846" y="240" font-size="10" fill="#6b6b66">exit 0 passed · 2 bugs</text>
+  <text x="846" y="256" font-size="10" fill="#6b6b66">3 blocked · 4 inconclusive</text>
+  <text x="846" y="272" font-size="10" fill="#6b6b66">5 needs preparation</text>
+
+  <!-- Arrows -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+            orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8f8f89"/>
+    </marker>
+  </defs>
+  <line x1="200" y1="170" x2="228" y2="170" stroke="#8f8f89" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="482" y1="170" x2="510" y2="170" stroke="#8f8f89" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="802" y1="170" x2="826" y2="170" stroke="#8f8f89" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Outcome ladder -->
+  <rect x="24" y="380" width="992" height="86" rx="8" fill="#ffffff" stroke="#c9c9c4"/>
+  <text x="40" y="404" font-size="12" font-weight="600" fill="#1d1d1b">Verdict priority (design 11 §3): the worst criterion decides the scenario</text>
+  <g font-size="11">
+    <rect x="40" y="418" width="120" height="30" rx="5" fill="#fbeceb" stroke="#dfb3ad"/>
+    <text x="52" y="438" fill="#5c211a">bugs</text>
+    <rect x="172" y="418" width="120" height="30" rx="5" fill="#fbf3e6" stroke="#e0cba0"/>
+    <text x="184" y="438" fill="#5a4218">blocked</text>
+    <rect x="304" y="418" width="120" height="30" rx="5" fill="#fbf3e6" stroke="#e0cba0"/>
+    <text x="316" y="438" fill="#5a4218">blockers</text>
+    <rect x="436" y="418" width="140" height="30" rx="5" fill="#f4f4f2" stroke="#cdcdc8"/>
+    <text x="448" y="438" fill="#3f3f3c">inconclusive</text>
+    <rect x="588" y="418" width="120" height="30" rx="5" fill="#eef3ee" stroke="#a9bfa9"/>
+    <text x="600" y="438" fill="#23351f">passed</text>
+  </g>
+  <text x="724" y="438" font-size="11" fill="#6b6b66">A passed criterion must name an evidence file; a flaky rerun is inconclusive.</text>
+
+  <!-- Benchmark -->
+  <rect x="24" y="488" width="992" height="88" rx="8" fill="#ffffff" stroke="#c9c9c4"/>
+  <text x="40" y="512" font-size="12" font-weight="600" fill="#1d1d1b">Benchmark (design 15): 12 seeded bugs + clean baseline, two rounds</text>
+  <text x="40" y="534" font-size="11" fill="#3f3f3c">generator on the same pipeline for every patch → scenarios frozen in a commit → every version run twice in a fresh scenario library</text>
+  <text x="40" y="554" font-size="11" fill="#3f3f3c">measured: coverage, detection __/12, false pass, false bug, flaky, median run time, cost per run</text>
+  <text x="40" y="572" font-size="10" fill="#6b6b66">benchmark/result.json · result.csv · docs/measurement-report.md</text>
+</svg>

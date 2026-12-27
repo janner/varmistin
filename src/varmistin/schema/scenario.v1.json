@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://varmistin.local/schema/scenario.v1.json",
+  "title": "Varmistin scenario v1",
+  "description": "Migration 2 (2026-12-23): step actions run/request and the cli/http/file matchers from design 11 §2. Additive; version stays 1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "id", "title", "goal", "driver", "steps", "expected"],
+  "properties": {
+    "version": {"const": 1},
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,63}$"},
+    "title": {"type": "string", "minLength": 1},
+    "goal": {"type": "string", "minLength": 1},
+    "driver": {"enum": ["browser", "http", "cli"]},
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["action"],
+        "properties": {
+          "action": {"enum": ["goto", "click", "fill", "reload", "run", "request"]},
+          "url": {"type": "string"},
+          "role": {"type": "string"},
+          "name": {"type": "string"},
+          "label": {"type": "string"},
+          "text": {"type": "string"},
+          "value": {"type": "string"},
+          "timeout_ms": {"type": "integer", "minimum": 1},
+          "argv": {"type": "array", "items": {"type": "string"}, "minItems": 1, "maxItems": 50},
+          "cwd": {"type": "string"},
+          "save_as": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,31}$"},
+          "method": {"enum": ["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD"]},
+          "path": {"type": "string"},
+          "json": {"type": ["object", "array", "string", "number", "boolean", "null"]}
+        }
+      }
+    },
+    "expected": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "ears", "check"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^E[0-9]+$"},
+          "ears": {"type": "string", "minLength": 1},
+          "check": {
+            "type": "object",
+            "required": ["kind"],
+            "properties": {
+              "kind": {"enum": ["assertion", "http", "file", "exit", "visual"]},
+              "matcher": {
+                "enum": ["have_text", "contain_text", "be_visible", "have_value",
+                         "csv_rows", "json_path", "exists", "contains", "regex"]
+              },
+              "expected": {"type": ["string", "number", "boolean"]},
+              "role": {"type": "string"},
+              "name": {"type": "string"},
+              "label": {"type": "string"},
+              "text": {"type": "string"},
+              "timeout_ms": {"type": "integer", "minimum": 1},
+              "rubric": {"type": "string"},
+              "path": {"type": "string"},
+              "method": {"enum": ["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD"]},
+              "status": {"type": "integer", "minimum": 100, "maximum": 599},
+              "json_path": {"type": "string"},
+              "step": {"type": "integer", "minimum": 1}
+            }
+          }
+        }
+      }
+    },
+    "fixture": {"type": "string"},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": {"enum": ["pr", "local", "repo", "manual", "card"]},
+        "revision": {"type": "string"},
+        "files": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "timeout_s": {"type": "integer", "minimum": 1},
+    "data_class": {"const": "test"},
+    "mask_selectors": {"type": "array", "items": {"type": "string"}}
+  }
+}

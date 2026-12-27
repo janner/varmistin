@@ -1,0 +1,45 @@
+version: 1
+id: b02-cart-invalid-coupon-rejected
+title: Invalid coupon is rejected and does not change the total
+goal: Verify that an unknown coupon code shows an error and leaves the order total
+  at the undiscounted amount.
+driver: browser
+steps:
+- action: goto
+  url: '{{base_url}}/product/canvas-tote'
+- action: click
+  role: button
+  name: Add to cart
+- action: goto
+  url: '{{base_url}}/cart'
+- action: fill
+  label: Coupon code
+  value: NOTACOUPON
+- action: click
+  role: button
+  name: Apply
+expected:
+- id: E1
+  ears: WHEN an unknown coupon code is applied THEN the coupon error SHALL report
+    that the coupon is invalid
+  check:
+    kind: assertion
+    matcher: contain_text
+    expected: Invalid coupon
+    role: status
+    name: Coupon error
+- id: E2
+  ears: WHEN an unknown coupon code is applied THEN the order total SHALL remain $100.00
+  check:
+    kind: assertion
+    matcher: have_text
+    expected: $100.00
+    role: status
+    name: Order total
+source:
+  type: repo
+  revision: 1dfbd9b5ac5f379b59c870b135c3b66ce28e1245
+  files:
+  - demo/shop/src/scripts/shop.js
+data_class: test
+timeout_s: 120

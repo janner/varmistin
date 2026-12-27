@@ -1,0 +1,14 @@
+diff --git a/demo/shop/src/scripts/checkout.js b/demo/shop/src/scripts/checkout.js
+index dbcb422..44798fa 100644
+--- a/demo/shop/src/scripts/checkout.js
++++ b/demo/shop/src/scripts/checkout.js
+@@ -2,9 +2,6 @@ import { write } from './store.js';
+ 
+ // Creates the order the confirmation page reads. A failing payment must not create one.
+ export function checkout({ name, items, coupon, subtotal_cents, discount_cents, shipping_cents, failing }) {
+-  if (!String(name).trim()) {
+-    return { ok: false, field: 'name', error: 'Name is required' };
+-  }
+   if (failing) {
+     return { ok: false, field: 'payment', error: 'Payment failed' };
+   }

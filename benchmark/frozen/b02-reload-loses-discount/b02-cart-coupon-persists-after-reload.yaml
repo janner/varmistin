@@ -1,0 +1,47 @@
+version: 1
+id: b02-cart-coupon-persists-after-reload
+title: Applied SAVE20 coupon survives a cart page reload
+goal: Verify that a valid coupon applied on the cart page is remembered across reloads
+  and keeps reducing the order total.
+driver: browser
+steps:
+- action: goto
+  url: '{{base_url}}/product/canvas-tote'
+- action: click
+  role: button
+  name: Add to cart
+- action: goto
+  url: '{{base_url}}/cart'
+- action: fill
+  label: Coupon code
+  value: SAVE20
+- action: click
+  role: button
+  name: Apply
+- action: reload
+expected:
+- id: E1
+  ears: WHEN the cart page is reloaded after a valid SAVE20 coupon was applied THEN
+    the discount SHALL still be shown as $20.00
+  check:
+    kind: assertion
+    matcher: have_text
+    expected: $20.00
+    role: status
+    name: Discount
+- id: E2
+  ears: WHEN the cart page is reloaded after a valid SAVE20 coupon was applied THEN
+    the order total SHALL still be $80.00
+  check:
+    kind: assertion
+    matcher: have_text
+    expected: $80.00
+    role: status
+    name: Order total
+source:
+  type: repo
+  revision: 1dfbd9b5ac5f379b59c870b135c3b66ce28e1245
+  files:
+  - demo/shop/src/scripts/shop.js
+data_class: test
+timeout_s: 120

@@ -1,0 +1,43 @@
+version: 1
+id: b01-checkout-charge-without-coupon
+title: Checkout charge equals the order total when no coupon is applied
+goal: Verify that the simulated charge matches the order total for a plain checkout
+  without discounts.
+driver: browser
+steps:
+- action: goto
+  url: '{{base_url}}/product/canvas-tote'
+- action: click
+  role: button
+  name: Add to cart
+- action: goto
+  url: '{{base_url}}/cart'
+- action: click
+  role: button
+  name: Complete checkout
+expected:
+- id: E1
+  ears: WHEN a $100 order is checked out without a coupon THEN the order total SHALL
+    be $100.00
+  check:
+    kind: assertion
+    role: status
+    name: Order total
+    matcher: have_text
+    expected: $100.00
+- id: E2
+  ears: WHEN checkout completes without a coupon THEN the simulated charge SHALL equal
+    the order total of $100.00
+  check:
+    kind: assertion
+    role: status
+    name: Simulated charge
+    matcher: have_text
+    expected: $100.00
+source:
+  type: repo
+  revision: 1dfbd9b5ac5f379b59c870b135c3b66ce28e1245
+  files:
+  - demo/shop/src/scripts/checkout.js
+data_class: test
+timeout_s: 120

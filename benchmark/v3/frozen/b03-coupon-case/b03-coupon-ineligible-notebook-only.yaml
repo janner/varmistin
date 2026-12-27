@@ -1,0 +1,54 @@
+version: 1
+id: b03-coupon-ineligible-notebook-only
+title: SAVE20 is rejected for a notebook-only cart
+goal: Verify the coupon eligibility guard still rejects a cart without the eligible
+  product.
+driver: browser
+steps:
+- action: goto
+  url: '{{base_url}}/product/notebook'
+- action: click
+  role: button
+  name: Add to cart
+- action: goto
+  url: '{{base_url}}/cart'
+- action: fill
+  label: Coupon code
+  value: SAVE20
+- action: click
+  role: button
+  name: Apply
+expected:
+- id: E1
+  ears: WHEN SAVE20 is applied to a notebook-only cart THEN the coupon error SHALL
+    be Coupon not eligible for these items
+  check:
+    kind: assertion
+    role: status
+    name: Coupon error
+    matcher: have_text
+    expected: Coupon not eligible for these items
+- id: E2
+  ears: WHEN SAVE20 is applied to a notebook-only cart THEN the discount SHALL remain
+    $0.00
+  check:
+    kind: assertion
+    role: status
+    name: Discount
+    matcher: have_text
+    expected: $0.00
+source:
+  type: repo
+  revision: d0b370e365145d4244998cab2a852ac6dc8794dd
+  files:
+  - demo/shop/src/scripts/coupon.js
+  - demo/shop/README.md
+  - demo/shop/src/pages/cart.astro
+  - demo/shop/src/pages/product/[slug].astro
+  - demo/shop/src/layouts/Base.astro
+  - demo/shop/src/scripts/shop.js
+  - demo/shop/src/scripts/store.js
+data_class: test
+mask_selectors:
+- input[type=password]
+timeout_s: 120

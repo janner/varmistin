@@ -1,0 +1,7 @@
+# Claims: what the repo asserts about itself. `make claims` checks these without a browser.
+# scenario_count is the size of .varmistin/scenarios; approvals must match the files.
+# outcome_enum_version follows design 11 §3 and src/varmistin/outcome.py.
+[claims]
+scenario_count = 2
+outcome_enum_version = 1
+scenario = "checkout-save20"

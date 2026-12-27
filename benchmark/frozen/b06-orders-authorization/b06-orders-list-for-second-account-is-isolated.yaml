@@ -1,0 +1,58 @@
+version: 1
+id: b06-orders-list-for-second-account-is-isolated
+title: Orders page for bob@example.test does not include other users' orders
+goal: A second test account sees only its own order history.
+driver: browser
+steps:
+- action: goto
+  url: '{{base_url}}/login'
+- action: fill
+  role: textbox
+  name: Email
+  value: bob@example.test
+- action: fill
+  role: textbox
+  name: Password
+  value: bobpass
+- action: click
+  role: button
+  name: Sign in
+- action: goto
+  url: '{{base_url}}/orders'
+expected:
+- id: E1
+  ears: WHEN bob@example.test opens the orders page THEN the page SHALL show a status
+    of 1 order
+  check:
+    kind: assertion
+    role: status
+    name: Orders shown
+    matcher: have_text
+    expected: 1 order
+- id: E2
+  ears: WHEN bob@example.test opens the orders page THEN the listed order SHALL belong
+    to bob
+  check:
+    kind: assertion
+    role: status
+    name: Orders shown
+    matcher: contain_text
+    expected: O-1002
+- id: E3
+  ears: WHEN bob@example.test views the orders page THEN the page SHALL NOT show alice's
+    order O-1001
+  check:
+    kind: assertion
+    role: status
+    name: Orders shown
+    matcher: have_text
+    expected: O-1001
+mask_selectors:
+- input[type=password]
+source:
+  type: repo
+  revision: 1dfbd9b5ac5f379b59c870b135c3b66ce28e1245
+  files:
+  - demo/shop/src/scripts/orders.js
+data_class: test
+timeout_s: 120

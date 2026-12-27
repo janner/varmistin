@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import { PRODUCTS, price } from '../../scripts/store.js';
+
+export function getStaticPaths() {
+  return PRODUCTS.map((product) => ({ params: { slug: product.id }, props: { product } }));
+}
+
+const { product } = Astro.props;
+---
+
+<Base title={product.name}>
+  <h1>{product.name}</h1>
+  <div role="status" aria-label="Price">{price(product.price_cents)}</div>
+  <button id="add">Add to cart</button>
+  <div role="status" aria-label="Cart"></div>
+  <script>
+    import { initProduct } from '../../scripts/shop.js';
+    initProduct();
+  </script>
+</Base>

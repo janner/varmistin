@@ -1,0 +1,37 @@
+version: 1
+id: b08-order-json-invalid-payload
+title: Order status endpoint rejects an invalid payload
+goal: Verify that GET /api/order.json returns 400 with a JSON error object rather
+  than 200 with an unparseable body.
+driver: http
+steps:
+- action: request
+  method: GET
+  path: /api/order.json
+expected:
+- id: E1
+  ears: WHEN a client requests GET /api/order.json without a valid order payload THEN
+    the endpoint SHALL respond with HTTP status 400
+  check:
+    kind: http
+    method: GET
+    path: /api/order.json
+    status: 400
+- id: E2
+  ears: WHEN a client requests GET /api/order.json without a valid order payload THEN
+    the response body SHALL contain the error message 'invalid order payload'
+  check:
+    kind: http
+    method: GET
+    path: /api/order.json
+    json_path: error
+    expected: invalid order payload
+source:
+  type: repo
+  revision: 55bc79769447e32c4b33483bc9460b65bc24363f
+  files:
+  - demo/shop/src/pages/api/order.json.ts
+  - demo/shop/README.md
+data_class: test
+mask_selectors: []
+timeout_s: 120

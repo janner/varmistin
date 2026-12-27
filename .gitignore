@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Node / demo
+node_modules/
+demo/shop/dist/
+demo/shop/.astro/
+
+# Varmistin local state (runs, ledger, work dirs)
+.work/
+.varmistin/work/
+*.db
+*.db-wal
+*.db-shm
+
+# patch(1) leftovers
+*.orig
+demo/shop/build/
+benchmark/.work/

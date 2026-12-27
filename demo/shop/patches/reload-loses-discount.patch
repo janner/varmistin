@@ -1,0 +1,13 @@
+diff --git a/demo/shop/src/scripts/shop.js b/demo/shop/src/scripts/shop.js
+index f05537c..3eba24b 100644
+--- a/demo/shop/src/scripts/shop.js
++++ b/demo/shop/src/scripts/shop.js
+@@ -39,7 +39,7 @@ function initCart() {
+   const formErrorEl = document.querySelector('[aria-label="Form error"]');
+   const paymentErrorEl = document.querySelector('[aria-label="Payment error"]');
+ 
+-  let coupon = sessionStorage.getItem('shop.coupon');
++  let coupon = null;
+   let discount = coupon === 'SAVE20' ? Math.min(DISCOUNT_CENTS, subtotal) : 0;
+   let shipping = read('shop.shipping', 0);
+ 

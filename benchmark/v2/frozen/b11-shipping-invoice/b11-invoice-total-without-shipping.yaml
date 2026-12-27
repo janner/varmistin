@@ -1,0 +1,54 @@
+version: 1
+id: b11-invoice-total-without-shipping
+title: Invoice total equals the discounted subtotal when no shipping is added
+goal: Verify that the invoice total on /cart matches the discounted subtotal of $80.00
+  for a $100.00 tote with SAVE20 and no express shipping.
+driver: browser
+steps:
+- action: goto
+  url: '{{base_url}}/product/canvas-tote'
+- action: click
+  role: button
+  name: Add to cart
+- action: goto
+  url: '{{base_url}}/cart'
+- action: fill
+  label: Coupon code
+  value: SAVE20
+- action: click
+  role: button
+  name: Apply
+expected:
+- id: E1
+  ears: WHEN a SAVE20 coupon is applied to a $100.00 Canvas tote THEN the discount
+    line SHALL show -$20.00
+  check:
+    kind: assertion
+    matcher: have_text
+    expected: -$20.00
+    role: status
+    name: Discount
+- id: E2
+  ears: WHEN no express shipping is added THEN the invoice total SHALL equal the discounted
+    subtotal of $80.00
+  check:
+    kind: assertion
+    matcher: have_text
+    expected: $80.00
+    role: status
+    name: Invoice total
+source:
+  type: repo
+  revision: 55bc79769447e32c4b33483bc9460b65bc24363f
+  files:
+  - demo/shop/src/scripts/invoice.js
+  - demo/shop/src/scripts/store.js
+  - demo/shop/README.md
+  - demo/shop/src/pages/cart.astro
+  - demo/shop/src/pages/product/[slug].astro
+  - demo/shop/src/layouts/Base.astro
+  - demo/shop/src/scripts/shop.js
+data_class: test
+mask_selectors:
+- input[type=password]
+timeout_s: 120

@@ -1,0 +1,12 @@
+diff --git a/demo/shop/src/scripts/confirmation.js b/demo/shop/src/scripts/confirmation.js
+index c021b80..ca38851 100644
+--- a/demo/shop/src/scripts/confirmation.js
++++ b/demo/shop/src/scripts/confirmation.js
+@@ -3,6 +3,6 @@ import { price, read } from './store.js';
+ const order = read('shop.order', null);
+ if (order) {
+   document.querySelector('[aria-label="Order confirmed"]').textContent = 'Order confirmed';
+-  document.querySelector('[aria-label="Order total"]').textContent = price(order.total_cents);
++  document.querySelector('[aria-label="Order total"]').textContent = price(order.subtotal_cents);
+   document.querySelector('[aria-label="Ordered by"]').textContent = order.name;
+ }

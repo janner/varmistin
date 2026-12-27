@@ -1,0 +1,51 @@
+version: 1
+id: b05-notebook-quantity-increments-on-repeat-add
+title: Adding the same notebook twice increments its quantity and doubles the subtotal
+goal: Adding the same notebook twice increments its quantity and doubles the subtotal
+driver: browser
+steps:
+- action: goto
+  url: '{{base_url}}/product/notebook'
+- action: click
+  role: button
+  name: Add to cart
+- action: click
+  role: button
+  name: Add to cart
+- action: goto
+  url: '{{base_url}}/cart'
+expected:
+- id: E1
+  ears: WHEN the same notebook is added to the cart twice THEN the subtotal SHALL
+    be $50.00
+  check:
+    kind: assertion
+    role: status
+    name: Subtotal
+    matcher: have_text
+    expected: $50.00
+- id: E2
+  ears: WHEN the same notebook is added to the cart twice THEN the order total SHALL
+    be $50.00
+  check:
+    kind: assertion
+    role: status
+    name: Order total
+    matcher: have_text
+    expected: $50.00
+source:
+  type: repo
+  revision: d0b370e365145d4244998cab2a852ac6dc8794dd
+  files:
+  - demo/shop/src/scripts/shop.js
+  - demo/shop/src/scripts/store.js
+  - demo/shop/README.md
+  - demo/shop/src/pages/cart.astro
+  - demo/shop/src/pages/product/[slug].astro
+  - demo/shop/src/layouts/Base.astro
+  - demo/shop/src/scripts/checkout.js
+  - demo/shop/src/scripts/coupon.js
+  - demo/shop/src/scripts/invoice.js
+data_class: test
+mask_selectors: []
+timeout_s: 120

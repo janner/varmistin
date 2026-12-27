@@ -1,0 +1,15 @@
+diff --git a/demo/shop/src/scripts/coupon.js b/demo/shop/src/scripts/coupon.js
+index 1be49a1..e1a2f93 100644
+--- a/demo/shop/src/scripts/coupon.js
++++ b/demo/shop/src/scripts/coupon.js
+@@ -2,8 +2,8 @@ import { COUPON_CODE, COUPON_PRODUCT, DISCOUNT_CENTS } from './store.js';
+ 
+ // A coupon is valid for one code and one eligible product (design: synthetic storefront).
+ export function applyCoupon(raw, items) {
+-  const code = String(raw).trim().toUpperCase();
+-  if (code !== COUPON_CODE) {
++  const code = String(raw).trim();
++  if (code !== COUPON_CODE.toLowerCase()) {
+     return { ok: false, error: 'Invalid coupon', discount_cents: 0 };
+   }
+   if (!items.some((item) => item.id === COUPON_PRODUCT)) {

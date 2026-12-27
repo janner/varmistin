@@ -1,0 +1,52 @@
+data_class: test
+driver: browser
+expected:
+- check:
+    expected: Name is required
+    kind: assertion
+    matcher: have_text
+    name: Form error
+    role: status
+  ears: WHEN checkout is submitted with a whitespace-only full name THEN the form
+    error SHALL read Name is required
+  id: E1
+- check:
+    expected: ''
+    kind: assertion
+    matcher: have_text
+    name: Order confirmed
+    role: status
+  ears: WHEN checkout is submitted with a whitespace-only full name THEN no order
+    SHALL be confirmed
+  id: E2
+goal: Verify the trimmed name guard rejects a name made only of spaces, so the order
+  is not created.
+id: b10-checkout-whitespace-name-rejected
+source:
+  type: repo
+  revision: 55bc79769447e32c4b33483bc9460b65bc24363f
+  files:
+  - demo/shop/src/scripts/checkout.js
+  - demo/shop/README.md
+  - demo/shop/src/pages/cart.astro
+  - demo/shop/src/pages/product/[slug].astro
+  - demo/shop/src/layouts/Base.astro
+  - demo/shop/src/scripts/shop.js
+  - demo/shop/src/scripts/store.js
+steps:
+- action: goto
+  url: '{{base_url}}/product/canvas-tote'
+- action: click
+  name: Add to cart
+  role: button
+- action: goto
+  url: '{{base_url}}/cart'
+- action: fill
+  label: Full name
+  value: '   '
+- action: click
+  name: Complete checkout
+  role: button
+timeout_s: 120
+title: Checkout rejects a whitespace-only full name
+version: 1

@@ -1,0 +1,13 @@
+diff --git a/demo/shop/src/scripts/shop.js b/demo/shop/src/scripts/shop.js
+index f05537c..00bbe33 100644
+--- a/demo/shop/src/scripts/shop.js
++++ b/demo/shop/src/scripts/shop.js
+@@ -13,7 +13,7 @@ function initProduct() {
+     const items = cartItems();
+     const line = items.find((item) => item.id === product.id);
+     if (line) {
+-      line.qty += 1;
++      line.qty = 1;
+     } else {
+       items.push({ id: product.id, name: product.name, price_cents: product.price_cents, qty: 1 });
+     }

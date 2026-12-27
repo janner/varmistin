@@ -1,0 +1,55 @@
+version: 1
+id: b09-confirmation-total-uses-discounted-order-total
+title: Order confirmation shows the discounted order total
+goal: After a SAVE20 checkout, the /order confirmation page must render the stored
+  discounted order total ($80.00), not the pre-discount subtotal ($100.00).
+driver: browser
+steps:
+- action: goto
+  url: '{{base_url}}/product/canvas-tote'
+- action: click
+  role: button
+  name: Add to cart
+- action: goto
+  url: '{{base_url}}/cart'
+- action: fill
+  label: Coupon code
+  value: SAVE20
+- action: click
+  role: button
+  name: Apply
+- action: click
+  role: button
+  name: Complete checkout
+- action: goto
+  url: '{{base_url}}/order'
+expected:
+- id: E1
+  ears: WHEN checkout completes with the SAVE20 coupon applied to a $100.00 tote THEN
+    the order confirmation page SHALL show the order total as $80.00
+  check:
+    kind: assertion
+    matcher: have_text
+    expected: $80.00
+    role: status
+    name: Order total
+- id: E2
+  ears: WHEN the order confirmation page renders a completed order THEN the page SHALL
+    show the confirmation status text Order confirmed
+  check:
+    kind: assertion
+    matcher: have_text
+    expected: Order confirmed
+    role: status
+    name: Order confirmed
+source:
+  type: repo
+  revision: d0b370e365145d4244998cab2a852ac6dc8794dd
+  files:
+  - demo/shop/src/scripts/confirmation.js
+  - demo/shop/src/scripts/store.js
+  - demo/shop/README.md
+  - demo/shop/src/pages/order.astro
+  - demo/shop/src/layouts/Base.astro
+data_class: test
+timeout_s: 120

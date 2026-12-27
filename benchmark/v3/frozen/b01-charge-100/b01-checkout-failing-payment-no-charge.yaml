@@ -1,0 +1,49 @@
+version: 1
+id: b01-checkout-failing-payment-no-charge
+title: Failing payment blocks checkout and creates no charge
+goal: Verify that a failing payment reports an error and does not produce a simulated
+  charge.
+driver: browser
+steps:
+- action: goto
+  url: '{{base_url}}/product/canvas-tote'
+- action: click
+  role: button
+  name: Add to cart
+- action: goto
+  url: '{{base_url}}/cart'
+- action: fill
+  label: Coupon code
+  value: SAVE20
+- action: click
+  role: button
+  name: Apply
+- action: click
+  role: checkbox
+  name: Simulate failing payment
+- action: click
+  role: button
+  name: Complete checkout
+expected:
+- id: E1
+  ears: WHEN the payment is simulated as failing THEN the payment error SHALL read
+    Payment failed
+  check:
+    kind: assertion
+    role: status
+    name: Payment error
+    matcher: have_text
+    expected: Payment failed
+source:
+  type: repo
+  revision: d0b370e365145d4244998cab2a852ac6dc8794dd
+  files:
+  - demo/shop/src/scripts/checkout.js
+  - demo/shop/README.md
+  - demo/shop/src/pages/cart.astro
+  - demo/shop/src/pages/product/[slug].astro
+  - demo/shop/src/layouts/Base.astro
+  - demo/shop/src/scripts/shop.js
+  - demo/shop/src/scripts/store.js
+data_class: test
+timeout_s: 120

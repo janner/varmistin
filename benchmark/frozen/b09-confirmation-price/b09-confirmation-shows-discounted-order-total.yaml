@@ -1,0 +1,49 @@
+version: 1
+id: b09-confirmation-shows-discounted-order-total
+title: Order confirmation shows the discounted order total
+goal: Verify that the confirmation page displays the final discounted order total
+  rather than the pre-discount subtotal.
+driver: browser
+steps:
+- action: goto
+  url: '{{base_url}}/product/canvas-tote'
+- action: click
+  role: button
+  name: Add to cart
+- action: goto
+  url: '{{base_url}}/cart'
+- action: fill
+  label: Coupon code
+  value: SAVE20
+- action: click
+  role: button
+  name: Apply
+- action: click
+  role: button
+  name: Complete checkout
+expected:
+- id: E1
+  ears: WHEN checkout completes with a valid SAVE20 coupon applied to a $100 order
+    THEN the confirmation page SHALL show an order total of $80.00
+  check:
+    kind: assertion
+    role: status
+    name: Order total
+    matcher: have_text
+    expected: $80.00
+- id: E2
+  ears: WHEN the order confirmation is displayed THEN the simulated charge SHALL equal
+    the discounted order total of $80.00
+  check:
+    kind: assertion
+    role: status
+    name: Simulated charge
+    matcher: have_text
+    expected: $80.00
+source:
+  type: repo
+  revision: 1dfbd9b5ac5f379b59c870b135c3b66ce28e1245
+  files:
+  - demo/shop/src/scripts/confirmation.js
+data_class: test
+timeout_s: 120

@@ -1,0 +1,49 @@
+version: 1
+id: b11-invoice-total-without-discount-includes-shipping
+title: Invoice total without a coupon includes express shipping
+goal: Verify that the invoice total adds express shipping to the full subtotal when
+  no coupon is applied.
+driver: browser
+steps:
+- action: goto
+  url: '{{base_url}}/product/canvas-tote'
+- action: click
+  role: button
+  name: Add to cart
+- action: goto
+  url: '{{base_url}}/cart'
+- action: click
+  role: button
+  name: Add express shipping
+expected:
+- id: E1
+  ears: WHEN a $100.00 Canvas tote is in the cart without a coupon THEN the subtotal
+    SHALL be $100.00
+  check:
+    kind: assertion
+    matcher: have_text
+    expected: $100.00
+    role: status
+    name: Subtotal
+- id: E2
+  ears: WHEN express shipping is added to a $100.00 order THEN the invoice total SHALL
+    be $105.00
+  check:
+    kind: assertion
+    matcher: have_text
+    expected: $105.00
+    role: status
+    name: Invoice total
+source:
+  type: repo
+  revision: d0b370e365145d4244998cab2a852ac6dc8794dd
+  files:
+  - demo/shop/src/scripts/invoice.js
+  - demo/shop/src/scripts/store.js
+  - demo/shop/README.md
+  - demo/shop/src/pages/cart.astro
+  - demo/shop/src/pages/product/[slug].astro
+  - demo/shop/src/layouts/Base.astro
+  - demo/shop/src/scripts/shop.js
+data_class: test
+timeout_s: 120

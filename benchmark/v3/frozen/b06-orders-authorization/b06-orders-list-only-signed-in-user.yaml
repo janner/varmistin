@@ -1,0 +1,43 @@
+version: 1
+id: b06-orders-list-only-signed-in-user
+title: Orders page lists only the signed-in user's orders
+goal: Verify that /orders filters seed orders by the signed-in user so Alice sees
+  only O-1001 and not Bob's O-1002.
+driver: browser
+steps:
+- action: goto
+  url: '{{base_url}}/login'
+- action: fill
+  label: Email
+  value: alice@example.test
+- action: fill
+  label: Password
+  value: alicepass
+- action: click
+  role: button
+  name: Sign in
+- action: goto
+  url: '{{base_url}}/orders'
+expected:
+- id: E1
+  ears: WHEN Alice is signed in and opens /orders THEN the orders status SHALL show
+    exactly 1 order
+  check:
+    kind: assertion
+    matcher: have_text
+    expected: 1 order
+    role: status
+    name: Orders shown
+mask_selectors:
+- input[type=password]
+source:
+  type: repo
+  revision: d0b370e365145d4244998cab2a852ac6dc8794dd
+  files:
+  - demo/shop/src/scripts/orders.js
+  - demo/shop/README.md
+  - demo/shop/src/pages/orders.astro
+  - demo/shop/src/layouts/Base.astro
+  - demo/shop/src/scripts/store.js
+data_class: test
+timeout_s: 120

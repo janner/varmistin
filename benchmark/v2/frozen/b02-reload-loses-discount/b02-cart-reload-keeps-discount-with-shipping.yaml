@@ -1,0 +1,59 @@
+version: 1
+id: b02-cart-reload-keeps-discount-with-shipping
+title: Reloading the cart keeps the discount and express shipping
+goal: After applying SAVE20 and adding express shipping, reloading /cart must keep
+  the discount and the invoice total.
+driver: browser
+steps:
+- action: goto
+  url: '{{base_url}}/product/canvas-tote'
+- action: click
+  role: button
+  name: Add to cart
+- action: goto
+  url: '{{base_url}}/cart'
+- action: fill
+  label: Coupon code
+  value: SAVE20
+- action: click
+  role: button
+  name: Apply
+- action: click
+  role: button
+  name: Add express shipping
+- action: goto
+  url: '{{base_url}}/cart'
+expected:
+- id: E1
+  ears: WHEN the cart page reloads after SAVE20 and express shipping were applied
+    THEN the discount SHALL still be -$20.00
+  check:
+    kind: assertion
+    matcher: have_text
+    expected: -$20.00
+    role: status
+    name: Discount
+- id: E2
+  ears: WHEN the cart page reloads after SAVE20 and express shipping were applied
+    THEN the invoice total SHALL be $85.00
+  check:
+    kind: assertion
+    matcher: have_text
+    expected: $85.00
+    role: status
+    name: Invoice total
+source:
+  type: repo
+  revision: 55bc79769447e32c4b33483bc9460b65bc24363f
+  files:
+  - demo/shop/src/scripts/shop.js
+  - demo/shop/src/scripts/store.js
+  - demo/shop/README.md
+  - demo/shop/src/pages/cart.astro
+  - demo/shop/src/pages/product/[slug].astro
+  - demo/shop/src/layouts/Base.astro
+  - demo/shop/src/scripts/checkout.js
+  - demo/shop/src/scripts/coupon.js
+  - demo/shop/src/scripts/invoice.js
+data_class: test
+timeout_s: 120

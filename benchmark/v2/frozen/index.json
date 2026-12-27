@@ -1,0 +1,660 @@
+{
+  "schema": "varmistin.benchmark.freeze.v2",
+  "generated_at": "2026-12-24T06:34:58Z",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "temperature": 0.2,
+  "prompt_version": "5",
+  "prompt_sha256": "sha256:350075a1b400281f1fe220efc7755aac6116c903cbbd133807f19447f241f336",
+  "base_commit": "55bc79769447e32c4b33483bc9460b65bc24363f",
+  "variants": {
+    "b01-charge-100": {
+      "patch": "demo/shop/patches/charge-100.patch",
+      "route": "/cart",
+      "family": "Displayed total 80,00 but the stored charge is 100",
+      "changed_files": [
+        "demo/shop/src/scripts/checkout.js"
+      ],
+      "facts": [
+        "demo/shop/README.md",
+        "demo/shop/src/pages/cart.astro",
+        "demo/shop/src/pages/product/[slug].astro",
+        "demo/shop/src/scripts/checkout.js",
+        "demo/shop/src/layouts/Base.astro",
+        "demo/shop/src/scripts/shop.js",
+        "demo/shop/src/scripts/store.js"
+      ],
+      "driver": "browser",
+      "driver_reason": "browser code changed",
+      "target_route": "/cart",
+      "accepted": [
+        {
+          "id": "b01-checkout-charge-with-express-shipping",
+          "generated_id": "checkout-charge-with-express-shipping",
+          "path": "benchmark/v2/frozen/b01-charge-100/b01-checkout-charge-with-express-shipping.yaml",
+          "sha256": "sha256:16b9469e0bc91dd44432f81867022b94bb9f9120c81e48fbbfc38496555078df",
+          "hits_route": true
+        },
+        {
+          "id": "b01-checkout-charge-without-coupon",
+          "generated_id": "checkout-charge-without-coupon",
+          "path": "benchmark/v2/frozen/b01-charge-100/b01-checkout-charge-without-coupon.yaml",
+          "sha256": "sha256:e4ec4739b9f7431b801648d7f69c78a6401a84a43941673b14d86930fe8a27b9",
+          "hits_route": true
+        },
+        {
+          "id": "b01-checkout-failing-payment-no-charge",
+          "generated_id": "checkout-failing-payment-no-charge",
+          "path": "benchmark/v2/frozen/b01-charge-100/b01-checkout-failing-payment-no-charge.yaml",
+          "sha256": "sha256:b794af6fdb2b5601afbd44339dd4a4593c6819166796d588eab8bfb99046bf19",
+          "hits_route": true
+        }
+      ],
+      "rejected": [],
+      "corrections": [],
+      "unbacked": [],
+      "deduped": [],
+      "calls": 2,
+      "usage": {
+        "llm_calls": 2,
+        "input_tokens": 14540,
+        "output_tokens": 2103,
+        "eur": 0.00046101
+      },
+      "error": null,
+      "coverage": true,
+      "coverage_marked_by": "machine (run.py scenario_hits, declared before runs)"
+    },
+    "b02-reload-loses-discount": {
+      "patch": "demo/shop/patches/reload-loses-discount.patch",
+      "route": "/cart",
+      "family": "Discount shows, then disappears on reload",
+      "changed_files": [
+        "demo/shop/src/scripts/shop.js"
+      ],
+      "facts": [
+        "demo/shop/README.md",
+        "demo/shop/src/pages/cart.astro",
+        "demo/shop/src/pages/product/[slug].astro",
+        "demo/shop/src/scripts/shop.js",
+        "demo/shop/src/layouts/Base.astro",
+        "demo/shop/src/scripts/checkout.js",
+        "demo/shop/src/scripts/coupon.js",
+        "demo/shop/src/scripts/invoice.js",
+        "demo/shop/src/scripts/store.js"
+      ],
+      "driver": "browser",
+      "driver_reason": "browser code changed",
+      "target_route": "/cart",
+      "accepted": [
+        {
+          "id": "b02-cart-reload-keeps-save20-discount",
+          "generated_id": "cart-reload-keeps-save20-discount",
+          "path": "benchmark/v2/frozen/b02-reload-loses-discount/b02-cart-reload-keeps-save20-discount.yaml",
+          "sha256": "sha256:b09855f3a73df059b7838a67d177bb22672b580b075a710f316e8261f522a98d",
+          "hits_route": true
+        },
+        {
+          "id": "b02-cart-reload-keeps-discount-with-shipping",
+          "generated_id": "cart-reload-keeps-discount-with-shipping",
+          "path": "benchmark/v2/frozen/b02-reload-loses-discount/b02-cart-reload-keeps-discount-with-shipping.yaml",
+          "sha256": "sha256:9dddd598d92cd6bd415455717506211674425135163961cb80ae948bb7d2810d",
+          "hits_route": true
+        },
+        {
+          "id": "b02-cart-reload-keeps-discount-for-two-totes",
+          "generated_id": "cart-reload-keeps-discount-for-two-totes",
+          "path": "benchmark/v2/frozen/b02-reload-loses-discount/b02-cart-reload-keeps-discount-for-two-totes.yaml",
+          "sha256": "sha256:f1a25b1c853102480d556ab792e270da86adc184023b86773f0ebeabdd868700",
+          "hits_route": true
+        }
+      ],
+      "rejected": [],
+      "corrections": [],
+      "unbacked": [],
+      "deduped": [],
+      "calls": 2,
+      "usage": {
+        "llm_calls": 2,
+        "input_tokens": 12782,
+        "output_tokens": 932,
+        "eur": 0.00032093
+      },
+      "error": null,
+      "coverage": true,
+      "coverage_marked_by": "machine (run.py scenario_hits, declared before runs)"
+    },
+    "b03-coupon-case": {
+      "patch": "demo/shop/patches/coupon-case.patch",
+      "route": "/cart",
+      "family": "Coupon accepted with the wrong case, the wrong way round",
+      "changed_files": [
+        "demo/shop/src/scripts/coupon.js"
+      ],
+      "facts": [
+        "demo/shop/README.md",
+        "demo/shop/src/pages/cart.astro",
+        "demo/shop/src/pages/product/[slug].astro",
+        "demo/shop/src/scripts/coupon.js",
+        "demo/shop/src/layouts/Base.astro",
+        "demo/shop/src/scripts/shop.js",
+        "demo/shop/src/scripts/store.js"
+      ],
+      "driver": "browser",
+      "driver_reason": "browser code changed",
+      "target_route": "/cart",
+      "accepted": [
+        {
+          "id": "b03-coupon-ineligible-notebook-cart",
+          "generated_id": "coupon-ineligible-notebook-cart",
+          "path": "benchmark/v2/frozen/b03-coupon-case/b03-coupon-ineligible-notebook-cart.yaml",
+          "sha256": "sha256:703721617878b8d5f119a3e22fa58a953c1d0aead0a4ef97ba345d8bd322ed51",
+          "hits_route": true
+        }
+      ],
+      "rejected": [
+        {
+          "index": 0,
+          "id": "coupon-uppercase-save20-applies",
+          "problems": [
+            "L6: a validation change needs a negative or boundary criterion"
+          ]
+        },
+        {
+          "index": 1,
+          "id": "coupon-lowercase-save20-rejected",
+          "problems": [
+            "case: the change normalises case, so save20 is accepted, not rejected (E1 expects a rejection)"
+          ]
+        }
+      ],
+      "corrections": [],
+      "unbacked": [],
+      "deduped": [],
+      "calls": 2,
+      "usage": {
+        "llm_calls": 2,
+        "input_tokens": 13875,
+        "output_tokens": 1490,
+        "eur": 0.00039238
+      },
+      "error": null,
+      "coverage": true,
+      "coverage_marked_by": "machine (run.py scenario_hits, declared before runs)"
+    },
+    "b04-coupon-eligibility": {
+      "patch": "demo/shop/patches/coupon-eligibility.patch",
+      "route": "/cart",
+      "family": "Coupon accepted for a wrong product",
+      "changed_files": [
+        "demo/shop/src/scripts/coupon.js"
+      ],
+      "facts": [
+        "demo/shop/README.md",
+        "demo/shop/src/pages/cart.astro",
+        "demo/shop/src/pages/product/[slug].astro",
+        "demo/shop/src/scripts/coupon.js",
+        "demo/shop/src/layouts/Base.astro",
+        "demo/shop/src/scripts/shop.js",
+        "demo/shop/src/scripts/store.js"
+      ],
+      "driver": "browser",
+      "driver_reason": "browser code changed",
+      "target_route": "/cart",
+      "accepted": [
+        {
+          "id": "b04-coupon-eligibility-notebook-only",
+          "generated_id": "coupon-eligibility-notebook-only",
+          "path": "benchmark/v2/frozen/b04-coupon-eligibility/b04-coupon-eligibility-notebook-only.yaml",
+          "sha256": "sha256:de43f417571878052d32f6895117cb200ce18eae0daf68a8f72ab880450b7573",
+          "hits_route": true
+        },
+        {
+          "id": "b04-coupon-invalid-code-rejected",
+          "generated_id": "coupon-invalid-code-rejected",
+          "path": "benchmark/v2/frozen/b04-coupon-eligibility/b04-coupon-invalid-code-rejected.yaml",
+          "sha256": "sha256:e799837cefc1269f243b0829e6075f91b2499fe2c7ac18d70cf45b472216c8eb",
+          "hits_route": true
+        }
+      ],
+      "rejected": [
+        {
+          "index": 1,
+          "id": "coupon-case-insensitive-save20",
+          "problems": [
+            "L6: a validation change needs a negative or boundary criterion"
+          ]
+        }
+      ],
+      "corrections": [],
+      "unbacked": [],
+      "deduped": [],
+      "calls": 2,
+      "usage": {
+        "llm_calls": 2,
+        "input_tokens": 14288,
+        "output_tokens": 1750,
+        "eur": 0.0004239
+      },
+      "error": null,
+      "coverage": true,
+      "coverage_marked_by": "machine (run.py scenario_hits, declared before runs)"
+    },
+    "b05-cart-quantity": {
+      "patch": "demo/shop/patches/cart-quantity.patch",
+      "route": "/cart",
+      "family": "Cart quantity does not update when a product is added twice",
+      "changed_files": [
+        "demo/shop/src/scripts/shop.js"
+      ],
+      "facts": [
+        "demo/shop/README.md",
+        "demo/shop/src/pages/cart.astro",
+        "demo/shop/src/pages/product/[slug].astro",
+        "demo/shop/src/scripts/shop.js",
+        "demo/shop/src/layouts/Base.astro",
+        "demo/shop/src/scripts/checkout.js",
+        "demo/shop/src/scripts/coupon.js",
+        "demo/shop/src/scripts/invoice.js",
+        "demo/shop/src/scripts/store.js"
+      ],
+      "driver": "browser",
+      "driver_reason": "browser code changed",
+      "target_route": "/cart",
+      "accepted": [
+        {
+          "id": "b05-cart-quantity-increments-on-repeat-add",
+          "generated_id": "cart-quantity-increments-on-repeat-add",
+          "path": "benchmark/v2/frozen/b05-cart-quantity/b05-cart-quantity-increments-on-repeat-add.yaml",
+          "sha256": "sha256:3d58bce727ba3db8a7b701cc46c6bf44a2b937f7f370c6f7246183bcdef2e0f8",
+          "hits_route": true
+        },
+        {
+          "id": "b05-cart-quantity-with-coupon-and-shipping",
+          "generated_id": "cart-quantity-with-coupon-and-shipping",
+          "path": "benchmark/v2/frozen/b05-cart-quantity/b05-cart-quantity-with-coupon-and-shipping.yaml",
+          "sha256": "sha256:64bfe8656df58f7d7c4306477f4ff020f235de1aa20998f94589b45f81a99b47",
+          "hits_route": true
+        },
+        {
+          "id": "b05-cart-quantity-checkout-charge",
+          "generated_id": "cart-quantity-checkout-charge",
+          "path": "benchmark/v2/frozen/b05-cart-quantity/b05-cart-quantity-checkout-charge.yaml",
+          "sha256": "sha256:03f3db8d68d5462f8a6a5402c0440b77668a1a37044f6167334cd6c237c97e0b",
+          "hits_route": true
+        }
+      ],
+      "rejected": [],
+      "corrections": [],
+      "unbacked": [],
+      "deduped": [],
+      "calls": 2,
+      "usage": {
+        "llm_calls": 2,
+        "input_tokens": 13910,
+        "output_tokens": 2055,
+        "eur": 0.000445
+      },
+      "error": null,
+      "coverage": true,
+      "coverage_marked_by": "machine (run.py scenario_hits, declared before runs)"
+    },
+    "b06-orders-authorization": {
+      "patch": "demo/shop/patches/orders-authorization.patch",
+      "route": "/orders",
+      "family": "Signed-in user sees another user's order",
+      "changed_files": [
+        "demo/shop/src/scripts/orders.js"
+      ],
+      "facts": [
+        "demo/shop/README.md",
+        "demo/shop/src/pages/orders.astro",
+        "demo/shop/src/scripts/orders.js",
+        "demo/shop/src/layouts/Base.astro",
+        "demo/shop/src/scripts/store.js"
+      ],
+      "driver": "browser",
+      "driver_reason": "browser code changed",
+      "target_route": "/orders",
+      "accepted": [
+        {
+          "id": "b06-orders-list-only-signed-in-user",
+          "generated_id": "orders-list-only-signed-in-user",
+          "path": "benchmark/v2/frozen/b06-orders-authorization/b06-orders-list-only-signed-in-user.yaml",
+          "sha256": "sha256:3664cd4d2c99d57507513a0af60201a4d62c4e6aab01c1043502dc57ee6dc618",
+          "hits_route": true
+        },
+        {
+          "id": "b06-orders-bob-sees-only-own-order",
+          "generated_id": "orders-bob-sees-only-own-order",
+          "path": "benchmark/v2/frozen/b06-orders-authorization/b06-orders-bob-sees-only-own-order.yaml",
+          "sha256": "sha256:6c8071773ddf922af26591bb248c846db89530453e46982ecd4954c73b9a5100",
+          "hits_route": true
+        }
+      ],
+      "rejected": [
+        {
+          "index": 2,
+          "id": "orders-signed-out-shows-none",
+          "problems": [
+            "L3: 3-7 steps required for a browser journey, got 1"
+          ]
+        }
+      ],
+      "corrections": [],
+      "unbacked": [],
+      "deduped": [],
+      "calls": 2,
+      "usage": {
+        "llm_calls": 2,
+        "input_tokens": 9647,
+        "output_tokens": 1727,
+        "eur": 0.00033639
+      },
+      "error": null,
+      "coverage": true,
+      "coverage_marked_by": "machine (run.py scenario_hits, declared before runs)"
+    },
+    "b07-session-after-password-change": {
+      "patch": "demo/shop/patches/session-after-password-change.patch",
+      "route": "/account",
+      "family": "Password change saves but the old session stays valid",
+      "changed_files": [
+        "demo/shop/src/scripts/account.js"
+      ],
+      "facts": [
+        "demo/shop/README.md",
+        "demo/shop/src/pages/account.astro",
+        "demo/shop/src/scripts/account.js",
+        "demo/shop/src/layouts/Base.astro",
+        "demo/shop/src/scripts/store.js"
+      ],
+      "driver": "browser",
+      "driver_reason": "browser code changed",
+      "target_route": "/account",
+      "accepted": [
+        {
+          "id": "b07-password-change-signs-out-session",
+          "generated_id": "password-change-signs-out-session",
+          "path": "benchmark/v2/frozen/b07-session-after-password-change/b07-password-change-signs-out-session.yaml",
+          "sha256": "sha256:b0e341756b7aca8d9285a9a26147f728e93f6dc5b5e46d0ef7611ec4dc5cd887",
+          "hits_route": true
+        },
+        {
+          "id": "b07-password-change-persists-signed-out-after-reload",
+          "generated_id": "password-change-persists-signed-out-after-reload",
+          "path": "benchmark/v2/frozen/b07-session-after-password-change/b07-password-change-persists-signed-out-after-reload.yaml",
+          "sha256": "sha256:9388615644d48f1653236cbf72f33a46cef68fe3abc2f89a167fa4e65e6d557b",
+          "hits_route": true
+        }
+      ],
+      "rejected": [],
+      "corrections": [],
+      "unbacked": [],
+      "deduped": [],
+      "calls": 2,
+      "usage": {
+        "llm_calls": 2,
+        "input_tokens": 9304,
+        "output_tokens": 1163,
+        "eur": 0.00027819
+      },
+      "error": null,
+      "coverage": true,
+      "coverage_marked_by": "machine (run.py scenario_hits, declared before runs)"
+    },
+    "b08-api-invalid-json": {
+      "patch": "demo/shop/patches/api-invalid-json.patch",
+      "route": "/api/order.json",
+      "family": "API returns 200 with an invalid JSON body",
+      "changed_files": [
+        "demo/shop/src/pages/api/order.json.ts"
+      ],
+      "facts": [
+        "demo/shop/README.md",
+        "demo/shop/src/pages/api/order.json.ts"
+      ],
+      "driver": "http",
+      "driver_reason": "an API handler changed",
+      "target_route": null,
+      "accepted": [
+        {
+          "id": "b08-order-json-invalid-payload",
+          "generated_id": "order-json-invalid-payload",
+          "path": "benchmark/v2/frozen/b08-api-invalid-json/b08-order-json-invalid-payload.yaml",
+          "sha256": "sha256:bf9ca2ba02c24a73e36ed14b1dfca2a387388114df9d2a146bf835b469c97e38",
+          "hits_route": true
+        }
+      ],
+      "rejected": [],
+      "corrections": [],
+      "unbacked": [],
+      "deduped": [],
+      "calls": 2,
+      "usage": {
+        "llm_calls": 2,
+        "input_tokens": 9920,
+        "output_tokens": 509,
+        "eur": 0.00022935
+      },
+      "error": null,
+      "coverage": true,
+      "coverage_marked_by": "machine (run.py scenario_hits, declared before runs)"
+    },
+    "b09-confirmation-price": {
+      "patch": "demo/shop/patches/confirmation-price.patch",
+      "route": "/order",
+      "family": "Confirmation shows a wrong price while the stored order is right",
+      "changed_files": [
+        "demo/shop/src/scripts/confirmation.js"
+      ],
+      "facts": [
+        "demo/shop/README.md",
+        "demo/shop/src/pages/order.astro",
+        "demo/shop/src/scripts/confirmation.js",
+        "demo/shop/src/layouts/Base.astro",
+        "demo/shop/src/scripts/store.js"
+      ],
+      "driver": "browser",
+      "driver_reason": "browser code changed",
+      "target_route": "/order",
+      "accepted": [
+        {
+          "id": "b09-order-confirmation-shows-discounted-total",
+          "generated_id": "order-confirmation-shows-discounted-total",
+          "path": "benchmark/v2/frozen/b09-confirmation-price/b09-order-confirmation-shows-discounted-total.yaml",
+          "sha256": "sha256:739a12fe99c533b096099f14dba43a0ba511b97dc5eba9e68e56742554942766",
+          "hits_route": true
+        }
+      ],
+      "rejected": [
+        {
+          "index": 1,
+          "id": "order-confirmation-shows-buyer-name",
+          "problems": [
+            "L2: E1 asserts the value the scenario itself fills in"
+          ]
+        }
+      ],
+      "corrections": [],
+      "unbacked": [],
+      "deduped": [],
+      "calls": 2,
+      "usage": {
+        "llm_calls": 2,
+        "input_tokens": 10342,
+        "output_tokens": 1310,
+        "eur": 0.00031081
+      },
+      "error": null,
+      "coverage": true,
+      "coverage_marked_by": "machine (run.py scenario_hits, declared before runs)"
+    },
+    "b10-empty-name-validation": {
+      "patch": "demo/shop/patches/empty-name-validation.patch",
+      "route": "/cart",
+      "family": "Form validation bypassed with an empty name",
+      "changed_files": [
+        "demo/shop/src/scripts/checkout.js"
+      ],
+      "facts": [
+        "demo/shop/README.md",
+        "demo/shop/src/pages/cart.astro",
+        "demo/shop/src/pages/product/[slug].astro",
+        "demo/shop/src/scripts/checkout.js",
+        "demo/shop/src/layouts/Base.astro",
+        "demo/shop/src/scripts/shop.js",
+        "demo/shop/src/scripts/store.js"
+      ],
+      "driver": "browser",
+      "driver_reason": "browser code changed",
+      "target_route": "/cart",
+      "accepted": [
+        {
+          "id": "b10-checkout-whitespace-name-rejected",
+          "generated_id": "checkout-whitespace-name-rejected",
+          "path": "benchmark/v2/frozen/b10-empty-name-validation/b10-checkout-whitespace-name-rejected.yaml",
+          "sha256": "sha256:21ee0b86fd7e7b37c344f1f1329ef8abf895dcd17135bb533fadb85d461a0ea8",
+          "hits_route": true
+        },
+        {
+          "id": "b10-checkout-failing-payment-no-order",
+          "generated_id": "checkout-failing-payment-no-order",
+          "path": "benchmark/v2/frozen/b10-empty-name-validation/b10-checkout-failing-payment-no-order.yaml",
+          "sha256": "sha256:5855895026802a958cd07dda77db33871e8284c5f941c4e43183a719179f7496",
+          "hits_route": true
+        }
+      ],
+      "rejected": [
+        {
+          "index": 0,
+          "id": "checkout-empty-name-rejected",
+          "problems": [
+            "L2: E2 asserts the value the scenario itself fills in",
+            "L2: E3 asserts the value the scenario itself fills in"
+          ]
+        }
+      ],
+      "corrections": [],
+      "unbacked": [],
+      "deduped": [],
+      "calls": 2,
+      "usage": {
+        "llm_calls": 2,
+        "input_tokens": 14272,
+        "output_tokens": 1739,
+        "eur": 0.00042259
+      },
+      "error": null,
+      "coverage": true,
+      "coverage_marked_by": "machine (run.py scenario_hits, declared before runs)"
+    },
+    "b11-shipping-invoice": {
+      "patch": "demo/shop/patches/shipping-invoice.patch",
+      "route": "/cart",
+      "family": "Invoice total wrong when the shipping fee is added",
+      "changed_files": [
+        "demo/shop/src/scripts/invoice.js"
+      ],
+      "facts": [
+        "demo/shop/README.md",
+        "demo/shop/src/pages/cart.astro",
+        "demo/shop/src/pages/product/[slug].astro",
+        "demo/shop/src/scripts/invoice.js",
+        "demo/shop/src/layouts/Base.astro",
+        "demo/shop/src/scripts/shop.js",
+        "demo/shop/src/scripts/store.js"
+      ],
+      "driver": "browser",
+      "driver_reason": "browser code changed",
+      "target_route": "/cart",
+      "accepted": [
+        {
+          "id": "b11-invoice-total-includes-express-shipping",
+          "generated_id": "invoice-total-includes-express-shipping",
+          "path": "benchmark/v2/frozen/b11-shipping-invoice/b11-invoice-total-includes-express-shipping.yaml",
+          "sha256": "sha256:cc460c213e755c1c480f629ff261754ca1a8240154df42d482f39854aa7ad9fc",
+          "hits_route": true
+        },
+        {
+          "id": "b11-invoice-total-without-shipping",
+          "generated_id": "invoice-total-without-shipping",
+          "path": "benchmark/v2/frozen/b11-shipping-invoice/b11-invoice-total-without-shipping.yaml",
+          "sha256": "sha256:00589bdd3718ed90405a816175bdc65260d922ce10926076004801bc90e3a7f2",
+          "hits_route": true
+        }
+      ],
+      "rejected": [],
+      "corrections": [],
+      "unbacked": [],
+      "deduped": [],
+      "calls": 2,
+      "usage": {
+        "llm_calls": 2,
+        "input_tokens": 13838,
+        "output_tokens": 1606,
+        "eur": 0.00040237
+      },
+      "error": null,
+      "coverage": true,
+      "coverage_marked_by": "machine (run.py scenario_hits, declared before runs)"
+    },
+    "b12-payment-error-hidden": {
+      "patch": "demo/shop/patches/payment-error-hidden.patch",
+      "route": "/cart",
+      "family": "No visible error message when the payment fails",
+      "changed_files": [
+        "demo/shop/src/scripts/checkout.js"
+      ],
+      "facts": [
+        "demo/shop/README.md",
+        "demo/shop/src/pages/cart.astro",
+        "demo/shop/src/pages/product/[slug].astro",
+        "demo/shop/src/scripts/checkout.js",
+        "demo/shop/src/layouts/Base.astro",
+        "demo/shop/src/scripts/shop.js",
+        "demo/shop/src/scripts/store.js"
+      ],
+      "driver": "browser",
+      "driver_reason": "browser code changed",
+      "target_route": "/cart",
+      "accepted": [
+        {
+          "id": "b12-checkout-failing-payment-blocks-order",
+          "generated_id": "checkout-failing-payment-blocks-order",
+          "path": "benchmark/v2/frozen/b12-payment-error-hidden/b12-checkout-failing-payment-blocks-order.yaml",
+          "sha256": "sha256:0a42d802f97c3ad3c2574a4974c9587e39fca16c2cec541ae8328496b4bb1916",
+          "hits_route": true
+        }
+      ],
+      "rejected": [
+        {
+          "index": 1,
+          "id": "checkout-empty-name-rejected",
+          "problems": [
+            "L2: E2 asserts the value the scenario itself fills in"
+          ]
+        },
+        {
+          "index": 2,
+          "id": "checkout-express-shipping-total",
+          "problems": [
+            "L6: a validation change needs a negative or boundary criterion"
+          ]
+        }
+      ],
+      "corrections": [],
+      "unbacked": [],
+      "deduped": [],
+      "calls": 2,
+      "usage": {
+        "llm_calls": 2,
+        "input_tokens": 13777,
+        "output_tokens": 1287,
+        "eur": 0.0003719
+      },
+      "error": null,
+      "coverage": true,
+      "coverage_marked_by": "machine (run.py scenario_hits, declared before runs)"
+    }
+  }
+}

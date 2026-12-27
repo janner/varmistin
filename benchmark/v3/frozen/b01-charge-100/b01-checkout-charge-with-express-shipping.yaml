@@ -1,0 +1,58 @@
+version: 1
+id: b01-checkout-charge-with-express-shipping
+title: Checkout charge includes express shipping on top of the discounted total
+goal: Verify that the simulated charge equals subtotal minus discount plus express
+  shipping, not the undiscounted subtotal.
+driver: browser
+steps:
+- action: goto
+  url: '{{base_url}}/product/canvas-tote'
+- action: click
+  role: button
+  name: Add to cart
+- action: goto
+  url: '{{base_url}}/cart'
+- action: fill
+  label: Coupon code
+  value: SAVE20
+- action: click
+  role: button
+  name: Apply
+- action: click
+  role: button
+  name: Add express shipping
+- action: click
+  role: button
+  name: Complete checkout
+expected:
+- id: E2
+  ears: WHEN checkout completes with SAVE20 and express shipping THEN the simulated
+    charge SHALL be $85.00
+  check:
+    kind: assertion
+    role: status
+    name: Simulated charge
+    matcher: have_text
+    expected: $85.00
+- id: E3
+  ears: WHEN checkout completes with SAVE20 and express shipping THEN the invoice
+    total SHALL be $85.00
+  check:
+    kind: assertion
+    role: status
+    name: Invoice total
+    matcher: have_text
+    expected: $85.00
+source:
+  type: repo
+  revision: d0b370e365145d4244998cab2a852ac6dc8794dd
+  files:
+  - demo/shop/src/scripts/checkout.js
+  - demo/shop/src/scripts/store.js
+  - demo/shop/README.md
+  - demo/shop/src/pages/cart.astro
+  - demo/shop/src/pages/product/[slug].astro
+  - demo/shop/src/layouts/Base.astro
+  - demo/shop/src/scripts/shop.js
+data_class: test
+timeout_s: 120

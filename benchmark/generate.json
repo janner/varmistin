@@ -1,0 +1,397 @@
+{
+  "schema": "varmistin.benchmark.generate.v1",
+  "generated_at": "2026-12-23T22:09:57Z",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "temperature": 0.2,
+  "prompt_sha256": "sha256:77512cdb5f2090750d88cdfed5c150d7c110916e6408f78db81f79e82899acaf",
+  "total_cost_eur": 0.001741,
+  "variants": {
+    "b01-charge-100": {
+      "patch": "demo/shop/patches/charge-100.patch",
+      "route": "/cart",
+      "driver": "browser",
+      "accepted": [
+        {
+          "id": "b01-checkout-charge-with-express-shipping",
+          "generated_id": "checkout-charge-with-express-shipping",
+          "path": "benchmark/frozen/b01-charge-100/b01-checkout-charge-with-express-shipping.yaml",
+          "sha256": "sha256:f0133ae5826884563c769f3e3148ac062e56565be6b514f527b9dddae3d9095f",
+          "hits_route": true
+        },
+        {
+          "id": "b01-checkout-charge-without-coupon",
+          "generated_id": "checkout-charge-without-coupon",
+          "path": "benchmark/frozen/b01-charge-100/b01-checkout-charge-without-coupon.yaml",
+          "sha256": "sha256:33119881cb281defd0666f3c5af801c3253b4f68bf642e0f70c1ee3ef0baeda9",
+          "hits_route": true
+        },
+        {
+          "id": "b01-checkout-charge-rejects-invalid-coupon",
+          "generated_id": "checkout-charge-rejects-invalid-coupon",
+          "path": "benchmark/frozen/b01-charge-100/b01-checkout-charge-rejects-invalid-coupon.yaml",
+          "sha256": "sha256:0e210c9d109ee195a258436841132a44abc5e6026a021fbde4e722ae3fe09d1a",
+          "hits_route": true
+        }
+      ],
+      "rejected": [],
+      "calls": 1,
+      "usage": {
+        "llm_calls": 1,
+        "input_tokens": 2561,
+        "output_tokens": 1270,
+        "eur": 0.00016396
+      },
+      "error": null,
+      "coverage": true
+    },
+    "b02-reload-loses-discount": {
+      "patch": "demo/shop/patches/reload-loses-discount.patch",
+      "route": "/cart",
+      "driver": "browser",
+      "accepted": [
+        {
+          "id": "b02-cart-coupon-persists-after-reload",
+          "generated_id": "cart-coupon-persists-after-reload",
+          "path": "benchmark/frozen/b02-reload-loses-discount/b02-cart-coupon-persists-after-reload.yaml",
+          "sha256": "sha256:2a5131b64e0ca14450cfeccb6a94977d18245e1ef90534e72b7421b03e7488bf",
+          "hits_route": true
+        },
+        {
+          "id": "b02-cart-invalid-coupon-rejected",
+          "generated_id": "cart-invalid-coupon-rejected",
+          "path": "benchmark/frozen/b02-reload-loses-discount/b02-cart-invalid-coupon-rejected.yaml",
+          "sha256": "sha256:541e4ae54b44c598daa337b34f9518f4ec6f9bce5c11ebf6f2da5e5efa881ff0",
+          "hits_route": true
+        },
+        {
+          "id": "b02-product-add-to-cart-updates-cart-count",
+          "generated_id": "product-add-to-cart-updates-cart-count",
+          "path": "benchmark/frozen/b02-reload-loses-discount/b02-product-add-to-cart-updates-cart-count.yaml",
+          "sha256": "sha256:95e38ab71f6e827a60741b95d1adab22a3a756705d9ca04fb90e30788f2c2462",
+          "hits_route": true
+        }
+      ],
+      "rejected": [],
+      "calls": 1,
+      "usage": {
+        "llm_calls": 1,
+        "input_tokens": 2609,
+        "output_tokens": 1177,
+        "eur": 0.00015629
+      },
+      "error": null,
+      "coverage": true
+    },
+    "b03-coupon-case": {
+      "patch": "demo/shop/patches/coupon-case.patch",
+      "route": "/cart",
+      "driver": "browser",
+      "accepted": [
+        {
+          "id": "b03-coupon-invalid-code-rejected",
+          "generated_id": "coupon-invalid-code-rejected",
+          "path": "benchmark/frozen/b03-coupon-case/b03-coupon-invalid-code-rejected.yaml",
+          "sha256": "sha256:12696102bbc2da18cc10dba48bf7b3b2d6995c3b38f8a8b35fab0428c06850de",
+          "hits_route": true
+        }
+      ],
+      "rejected": [
+        {
+          "index": 0,
+          "id": "coupon-uppercase-save20-discount",
+          "problems": [
+            "L6: a validation change needs a negative or boundary criterion"
+          ]
+        },
+        {
+          "index": 1,
+          "id": "coupon-lowercase-save20-discount",
+          "problems": [
+            "L6: a validation change needs a negative or boundary criterion"
+          ]
+        }
+      ],
+      "calls": 2,
+      "usage": {
+        "llm_calls": 2,
+        "input_tokens": 6653,
+        "output_tokens": 1777,
+        "eur": 0.0002859
+      },
+      "error": null,
+      "coverage": true
+    },
+    "b04-coupon-eligibility": {
+      "patch": "demo/shop/patches/coupon-eligibility.patch",
+      "route": "/cart",
+      "driver": "browser",
+      "accepted": [
+        {
+          "id": "b04-coupon-rejected-for-ineligible-items",
+          "generated_id": "coupon-rejected-for-ineligible-items",
+          "path": "benchmark/frozen/b04-coupon-eligibility/b04-coupon-rejected-for-ineligible-items.yaml",
+          "sha256": "sha256:e7d1fedf692d9b36555a9ad24a220a2ded8a3414dbb80ccb48b069fbdb3b49c1",
+          "hits_route": true
+        },
+        {
+          "id": "b04-coupon-invalid-code-rejected",
+          "generated_id": "coupon-invalid-code-rejected",
+          "path": "benchmark/frozen/b04-coupon-eligibility/b04-coupon-invalid-code-rejected.yaml",
+          "sha256": "sha256:630b493ad6616e4617c81c74cdd0ded5ba81fa2a11fdbdaa32ed2f7b9df38121",
+          "hits_route": true
+        }
+      ],
+      "rejected": [],
+      "calls": 1,
+      "usage": {
+        "llm_calls": 1,
+        "input_tokens": 3935,
+        "output_tokens": 670,
+        "eur": 0.00013404
+      },
+      "error": null,
+      "coverage": true
+    },
+    "b05-cart-quantity": {
+      "patch": "demo/shop/patches/cart-quantity.patch",
+      "route": "/cart",
+      "driver": "browser",
+      "accepted": [
+        {
+          "id": "b05-add-same-product-twice-increments-quantity",
+          "generated_id": "add-same-product-twice-increments-quantity",
+          "path": "benchmark/frozen/b05-cart-quantity/b05-add-same-product-twice-increments-quantity.yaml",
+          "sha256": "sha256:c37468975fa04db6e8e37c9af48b9c128a2de3b007d2210c0691b9b60579b143",
+          "hits_route": true
+        },
+        {
+          "id": "b05-add-same-product-twice-then-checkout-charge",
+          "generated_id": "add-same-product-twice-then-checkout-charge",
+          "path": "benchmark/frozen/b05-cart-quantity/b05-add-same-product-twice-then-checkout-charge.yaml",
+          "sha256": "sha256:895b79baf67f1ba56ddc5e125d39ac8059a0e413a6d7fe95db5c3424a8f8b236",
+          "hits_route": true
+        },
+        {
+          "id": "b05-add-same-product-twice-persists-after-reload",
+          "generated_id": "add-same-product-twice-persists-after-reload",
+          "path": "benchmark/frozen/b05-cart-quantity/b05-add-same-product-twice-persists-after-reload.yaml",
+          "sha256": "sha256:e0742738059ab02bc51320d2f1bcf35a5af3a1aebc983255531674a5ce9ebba4",
+          "hits_route": true
+        }
+      ],
+      "rejected": [],
+      "calls": 1,
+      "usage": {
+        "llm_calls": 1,
+        "input_tokens": 3889,
+        "output_tokens": 778,
+        "eur": 0.00014313
+      },
+      "error": null,
+      "coverage": true
+    },
+    "b06-orders-authorization": {
+      "patch": "demo/shop/patches/orders-authorization.patch",
+      "route": "/orders",
+      "driver": "browser",
+      "accepted": [
+        {
+          "id": "b06-orders-list-only-signed-in-users-orders",
+          "generated_id": "orders-list-only-signed-in-users-orders",
+          "path": "benchmark/frozen/b06-orders-authorization/b06-orders-list-only-signed-in-users-orders.yaml",
+          "sha256": "sha256:fce6f708f4d818255ae00efea89ec83033aeae07ce8ad252acfcedd2f2d263df",
+          "hits_route": true
+        },
+        {
+          "id": "b06-orders-list-for-second-account-is-isolated",
+          "generated_id": "orders-list-for-second-account-is-isolated",
+          "path": "benchmark/frozen/b06-orders-authorization/b06-orders-list-for-second-account-is-isolated.yaml",
+          "sha256": "sha256:0ffc2ed2a0e220356279ca767b3f6a9ec26bfb1058adb753b06355d2d3035f58",
+          "hits_route": true
+        }
+      ],
+      "rejected": [],
+      "calls": 1,
+      "usage": {
+        "llm_calls": 1,
+        "input_tokens": 2003,
+        "output_tokens": 1042,
+        "eur": 0.00013272
+      },
+      "error": null,
+      "coverage": true
+    },
+    "b07-session-after-password-change": {
+      "patch": "demo/shop/patches/session-after-password-change.patch",
+      "route": "/account",
+      "driver": "browser",
+      "accepted": [
+        {
+          "id": "b07-password-change-ends-session",
+          "generated_id": "password-change-ends-session",
+          "path": "benchmark/frozen/b07-session-after-password-change/b07-password-change-ends-session.yaml",
+          "sha256": "sha256:8c071f3c41581151ae4de5e9349d26475b569779e11a3744c77b8e0e42204373",
+          "hits_route": true
+        }
+      ],
+      "rejected": [],
+      "calls": 1,
+      "usage": {
+        "llm_calls": 1,
+        "input_tokens": 3276,
+        "output_tokens": 314,
+        "eur": 8.917e-05
+      },
+      "error": null,
+      "coverage": true
+    },
+    "b08-api-invalid-json": {
+      "patch": "demo/shop/patches/api-invalid-json.patch",
+      "route": "/api/order.json",
+      "driver": "http",
+      "accepted": [
+        {
+          "id": "b08-order-json-rejects-invalid-payload",
+          "generated_id": "order-json-rejects-invalid-payload",
+          "path": "benchmark/frozen/b08-api-invalid-json/b08-order-json-rejects-invalid-payload.yaml",
+          "sha256": "sha256:e0de3e9107914a6ae807f2004b4112a03e3592801db167b716d809a8c5de5059",
+          "hits_route": true
+        },
+        {
+          "id": "b08-order-json-body-is-parseable",
+          "generated_id": "order-json-body-is-parseable",
+          "path": "benchmark/frozen/b08-api-invalid-json/b08-order-json-body-is-parseable.yaml",
+          "sha256": "sha256:8989b61131a081f66c890c464bb99b1d26bccc587cd0a6859c5c386888c7914d",
+          "hits_route": true
+        }
+      ],
+      "rejected": [],
+      "calls": 1,
+      "usage": {
+        "llm_calls": 1,
+        "input_tokens": 3311,
+        "output_tokens": 443,
+        "eur": 0.00010168
+      },
+      "error": null,
+      "coverage": true
+    },
+    "b09-confirmation-price": {
+      "patch": "demo/shop/patches/confirmation-price.patch",
+      "route": "/order",
+      "driver": "browser",
+      "accepted": [
+        {
+          "id": "b09-confirmation-shows-discounted-order-total",
+          "generated_id": "confirmation-shows-discounted-order-total",
+          "path": "benchmark/frozen/b09-confirmation-price/b09-confirmation-shows-discounted-order-total.yaml",
+          "sha256": "sha256:f4902a76142889a85b4307efdceebb9c43304a83f1fdac5e3224fc0bdcf80c09",
+          "hits_route": false
+        },
+        {
+          "id": "b09-confirmation-total-survives-reload",
+          "generated_id": "confirmation-total-survives-reload",
+          "path": "benchmark/frozen/b09-confirmation-price/b09-confirmation-total-survives-reload.yaml",
+          "sha256": "sha256:b6f5b581295f9b91b46b16b6fc99d935a6f6197b72c02042bf731056e3dd6938",
+          "hits_route": false
+        }
+      ],
+      "rejected": [],
+      "calls": 1,
+      "usage": {
+        "llm_calls": 1,
+        "input_tokens": 2012,
+        "output_tokens": 567,
+        "eur": 8.918e-05
+      },
+      "error": null,
+      "coverage": false
+    },
+    "b10-empty-name-validation": {
+      "patch": "demo/shop/patches/empty-name-validation.patch",
+      "route": "/cart",
+      "driver": "browser",
+      "accepted": [
+        {
+          "id": "b10-checkout-blank-name-rejected",
+          "generated_id": "checkout-blank-name-rejected",
+          "path": "benchmark/frozen/b10-empty-name-validation/b10-checkout-blank-name-rejected.yaml",
+          "sha256": "sha256:72b7083361e66974b5234f6514a59a0e7b6ec2c42b939b8c6b5b2efa42369b14",
+          "hits_route": true
+        }
+      ],
+      "rejected": [],
+      "calls": 2,
+      "usage": {
+        "llm_calls": 2,
+        "input_tokens": 7831,
+        "output_tokens": 1044,
+        "eur": 0.00024014
+      },
+      "error": null,
+      "coverage": true
+    },
+    "b11-shipping-invoice": {
+      "patch": "demo/shop/patches/shipping-invoice.patch",
+      "route": "/cart",
+      "driver": "browser",
+      "accepted": [
+        {
+          "id": "b11-invoice-total-includes-express-shipping",
+          "generated_id": "invoice-total-includes-express-shipping",
+          "path": "benchmark/frozen/b11-shipping-invoice/b11-invoice-total-includes-express-shipping.yaml",
+          "sha256": "sha256:2ac6cfd04900820a7e1d2778900f3977f944a8a3c745064a0d8260f3dea36262",
+          "hits_route": true
+        },
+        {
+          "id": "b11-invoice-total-with-discount-and-shipping",
+          "generated_id": "invoice-total-with-discount-and-shipping",
+          "path": "benchmark/frozen/b11-shipping-invoice/b11-invoice-total-with-discount-and-shipping.yaml",
+          "sha256": "sha256:c3b046f5ca3774f9fda03a8f8c203a75069a1f5d81c7c2a29cf2c6f069c24e66",
+          "hits_route": true
+        },
+        {
+          "id": "b11-invoice-total-without-shipping",
+          "generated_id": "invoice-total-without-shipping",
+          "path": "benchmark/frozen/b11-shipping-invoice/b11-invoice-total-without-shipping.yaml",
+          "sha256": "sha256:670d0a074b36152508709c06f526586feb365602bed4027adc95545f27a0c443",
+          "hits_route": true
+        }
+      ],
+      "rejected": [],
+      "calls": 1,
+      "usage": {
+        "llm_calls": 1,
+        "input_tokens": 2568,
+        "output_tokens": 747,
+        "eur": 0.00011598
+      },
+      "error": null,
+      "coverage": true
+    },
+    "b12-payment-error-hidden": {
+      "patch": "demo/shop/patches/payment-error-hidden.patch",
+      "route": "/cart",
+      "driver": "browser",
+      "accepted": [
+        {
+          "id": "b12-checkout-failing-payment-is-rejected",
+          "generated_id": "checkout-failing-payment-is-rejected",
+          "path": "benchmark/frozen/b12-payment-error-hidden/b12-checkout-failing-payment-is-rejected.yaml",
+          "sha256": "sha256:c408160b248a9dc4c0631449c819fa307639baf5a4fbb584e3d1fe18d9cf5b5f",
+          "hits_route": true
+        }
+      ],
+      "rejected": [],
+      "calls": 1,
+      "usage": {
+        "llm_calls": 1,
+        "input_tokens": 2599,
+        "output_tokens": 446,
+        "eur": 8.885e-05
+      },
+      "error": null,
+      "coverage": true
+    }
+  }
+}

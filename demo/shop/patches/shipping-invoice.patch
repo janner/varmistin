@@ -1,0 +1,10 @@
+diff --git a/demo/shop/src/scripts/invoice.js b/demo/shop/src/scripts/invoice.js
+index 9c9d3a9..aec3d1f 100644
+--- a/demo/shop/src/scripts/invoice.js
++++ b/demo/shop/src/scripts/invoice.js
+@@ -1,4 +1,4 @@
+ // The invoice total is what the customer is asked to pay: items, discount and shipping.
+ export function invoiceTotal({ subtotal_cents, discount_cents, shipping_cents }) {
+-  return subtotal_cents - discount_cents + shipping_cents;
++  return subtotal_cents - discount_cents;
+ }

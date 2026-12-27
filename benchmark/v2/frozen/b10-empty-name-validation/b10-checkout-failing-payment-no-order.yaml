@@ -1,0 +1,64 @@
+data_class: test
+driver: browser
+expected:
+- check:
+    expected: $80.00
+    kind: assertion
+    matcher: have_text
+    name: Order total
+    role: status
+  ears: WHEN SAVE20 is applied to a $100 order THEN the order total SHALL be $80.00
+  id: E1
+- check:
+    expected: Payment failed
+    kind: assertion
+    matcher: have_text
+    name: Payment error
+    role: status
+  ears: WHEN checkout is submitted with a failing payment THEN the payment error SHALL
+    read Payment failed
+  id: E2
+- check:
+    expected: ''
+    kind: assertion
+    matcher: have_text
+    name: Order confirmed
+    role: status
+  ears: WHEN checkout is submitted with a failing payment THEN no order SHALL be confirmed
+  id: E3
+goal: Verify the payment guard still returns Payment failed and creates no order,
+  while the discounted total is computed correctly.
+id: b10-checkout-failing-payment-no-order
+source:
+  type: repo
+  revision: 55bc79769447e32c4b33483bc9460b65bc24363f
+  files:
+  - demo/shop/src/scripts/checkout.js
+  - demo/shop/src/scripts/store.js
+  - demo/shop/README.md
+  - demo/shop/src/pages/cart.astro
+  - demo/shop/src/pages/product/[slug].astro
+  - demo/shop/src/layouts/Base.astro
+  - demo/shop/src/scripts/shop.js
+steps:
+- action: goto
+  url: '{{base_url}}/product/canvas-tote'
+- action: click
+  name: Add to cart
+  role: button
+- action: goto
+  url: '{{base_url}}/cart'
+- action: fill
+  label: Coupon code
+  value: SAVE20
+- action: click
+  name: Apply
+  role: button
+- action: click
+  label: Simulate failing payment
+- action: click
+  name: Complete checkout
+  role: button
+timeout_s: 120
+title: Failing payment blocks order creation
+version: 1

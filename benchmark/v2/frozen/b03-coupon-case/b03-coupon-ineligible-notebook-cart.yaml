@@ -1,0 +1,62 @@
+version: 1
+id: b03-coupon-ineligible-notebook-cart
+title: SAVE20 is rejected on a notebook-only cart
+goal: Verify that the coupon eligibility guard still rejects SAVE20 when the cart
+  contains only the ineligible Field notebook.
+driver: browser
+steps:
+- action: goto
+  url: '{{base_url}}/product/notebook'
+- action: click
+  role: button
+  name: Add to cart
+- action: goto
+  url: '{{base_url}}/cart'
+- action: fill
+  label: Coupon code
+  value: SAVE20
+- action: click
+  role: button
+  name: Apply
+expected:
+- id: E1
+  ears: WHEN SAVE20 is applied to a cart containing only the Field notebook THEN the
+    coupon error SHALL read Coupon not eligible for these items
+  check:
+    kind: assertion
+    role: status
+    name: Coupon error
+    matcher: have_text
+    expected: Coupon not eligible for these items
+- id: E2
+  ears: WHEN SAVE20 is rejected as ineligible THEN the discount SHALL remain $0.00
+  check:
+    kind: assertion
+    role: status
+    name: Discount
+    matcher: have_text
+    expected: $0.00
+- id: E3
+  ears: WHEN SAVE20 is rejected on a $25.00 notebook cart THEN the order total SHALL
+    remain $25.00
+  check:
+    kind: assertion
+    role: status
+    name: Order total
+    matcher: have_text
+    expected: $25.00
+source:
+  type: repo
+  revision: 55bc79769447e32c4b33483bc9460b65bc24363f
+  files:
+  - demo/shop/src/scripts/coupon.js
+  - demo/shop/README.md
+  - demo/shop/src/pages/cart.astro
+  - demo/shop/src/pages/product/[slug].astro
+  - demo/shop/src/layouts/Base.astro
+  - demo/shop/src/scripts/shop.js
+  - demo/shop/src/scripts/store.js
+data_class: test
+mask_selectors:
+- input[type=password]
+timeout_s: 120

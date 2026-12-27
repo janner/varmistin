@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Sign in">
+  <h1>Sign in</h1>
+  <form id="login">
+    <label for="email">Email</label>
+    <input id="email" autocomplete="username" />
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" />
+    <button>Sign in</button>
+  </form>
+  <div role="status" aria-label="Sign in status"></div>
+  <script>
+    import '../scripts/login.js';
+  </script>
+</Base>

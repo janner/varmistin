@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="My orders">
+  <h1>My orders</h1>
+  <div role="status" aria-label="Orders shown"></div>
+  <ul id="orders"></ul>
+  <script>
+    import '../scripts/orders.js';
+  </script>
+</Base>

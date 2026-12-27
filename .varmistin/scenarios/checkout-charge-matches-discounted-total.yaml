@@ -1,0 +1,49 @@
+version: 1
+id: checkout-charge-matches-discounted-total
+title: Checkout charge equals the discounted order total
+goal: Verify that completing checkout with a valid coupon charges the discounted total,
+  not the undiscounted subtotal.
+driver: browser
+steps:
+- action: goto
+  url: '{{base_url}}/product/canvas-tote'
+- action: click
+  role: button
+  name: Add to cart
+- action: goto
+  url: '{{base_url}}/cart'
+- action: fill
+  label: Coupon code
+  value: SAVE20
+- action: click
+  role: button
+  name: Apply
+- action: click
+  role: button
+  name: Complete checkout
+expected:
+- id: E1
+  ears: WHEN a valid SAVE20 coupon is applied to a $100 order THEN the order total
+    SHALL be $80.00
+  check:
+    kind: assertion
+    role: status
+    name: Order total
+    matcher: have_text
+    expected: $80.00
+- id: E2
+  ears: WHEN checkout completes with SAVE20 THEN the simulated charge SHALL equal
+    the discounted order total of $80.00
+  check:
+    kind: assertion
+    role: status
+    name: Simulated charge
+    matcher: have_text
+    expected: $80.00
+source:
+  type: repo
+  revision: 2da8d1b2c8c38de98bc477849d9155e44c1826b1
+  files:
+  - demo/shop/src/scripts/shop.js
+data_class: test
+timeout_s: 120

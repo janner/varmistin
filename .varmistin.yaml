@@ -1,0 +1,35 @@
+# Varmistin environment recipe (design 13 §1). Committed with the repo.
+# Demo shop: Astro dev on the internal network, browser runs in varmistin-runner:1.
+version: 1
+repo: demo-shop
+environment:
+  kind: docker
+  mode: service
+  machine: S
+  image: node:24-bookworm-slim
+  setup:
+    - "cd demo/shop && npm ci --ignore-scripts"
+  start:
+    - "npm"
+    - "run"
+    - "dev"
+    - "--prefix"
+    - "demo/shop"
+    - "--"
+    - "--host"
+    - "0.0.0.0"
+    - "--port"
+    - "4321"
+  ready:
+    url: "http://app:4321/product/canvas-tote"
+    timeout_s: 90
+  env:
+    ASTRO_TELEMETRY_DISABLED: "1"
+  tmpfs:
+    - "/app/demo/shop/.astro"
+  secrets: []
+  limits:
+    memory_mb: 1024
+    cpus: 1
+    pids: 128
+scenarios_dir: .varmistin/scenarios

@@ -1,0 +1,14 @@
+diff --git a/demo/shop/src/scripts/coupon.js b/demo/shop/src/scripts/coupon.js
+index 1be49a1..7d1aa2f 100644
+--- a/demo/shop/src/scripts/coupon.js
++++ b/demo/shop/src/scripts/coupon.js
+@@ -6,9 +6,6 @@ export function applyCoupon(raw, items) {
+   if (code !== COUPON_CODE) {
+     return { ok: false, error: 'Invalid coupon', discount_cents: 0 };
+   }
+-  if (!items.some((item) => item.id === COUPON_PRODUCT)) {
+-    return { ok: false, error: 'Coupon not eligible for these items', discount_cents: 0 };
+-  }
+   const subtotal = items.reduce((sum, item) => sum + item.price_cents * item.qty, 0);
+   return { ok: true, error: '', discount_cents: Math.min(DISCOUNT_CENTS, subtotal) };
+ }

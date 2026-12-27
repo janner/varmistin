@@ -1,0 +1,53 @@
+driver: browser
+expected:
+- check:
+    expected: $200.00
+    kind: assertion
+    matcher: have_text
+    name: Simulated charge
+    role: status
+  ears: WHEN checkout completes after adding the tote twice THEN the simulated charge
+    SHALL be $200.00
+  id: E1
+- check:
+    expected: true
+    kind: assertion
+    matcher: be_visible
+    name: Order confirmed
+    role: status
+  ears: WHEN checkout completes after adding the tote twice THEN the order SHALL be
+    confirmed
+  id: E2
+goal: Verify that completing checkout after adding the tote twice charges $200.00.
+id: b05-cart-quantity-checkout-charge
+source:
+  type: repo
+  revision: 55bc79769447e32c4b33483bc9460b65bc24363f
+  files:
+  - demo/shop/src/scripts/shop.js
+  - demo/shop/src/scripts/store.js
+  - demo/shop/README.md
+  - demo/shop/src/pages/cart.astro
+  - demo/shop/src/pages/product/[slug].astro
+  - demo/shop/src/layouts/Base.astro
+  - demo/shop/src/scripts/checkout.js
+  - demo/shop/src/scripts/coupon.js
+  - demo/shop/src/scripts/invoice.js
+steps:
+- action: goto
+  url: '{{base_url}}/product/canvas-tote'
+- action: click
+  name: Add to cart
+  role: button
+- action: click
+  name: Add to cart
+  role: button
+- action: goto
+  url: '{{base_url}}/cart'
+- action: click
+  name: Complete checkout
+  role: button
+timeout_s: 120
+title: Checkout charge reflects repeated add quantity
+version: 1
+data_class: test

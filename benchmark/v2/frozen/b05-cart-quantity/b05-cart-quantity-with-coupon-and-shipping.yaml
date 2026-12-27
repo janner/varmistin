@@ -1,0 +1,60 @@
+driver: browser
+expected:
+- check:
+    expected: -$20.00
+    kind: assertion
+    matcher: have_text
+    name: Discount
+    role: status
+  ears: WHEN SAVE20 is applied to a quantity-2 tote cart THEN the discount SHALL be
+    -$20.00
+  id: E1
+- check:
+    expected: $185.00
+    kind: assertion
+    matcher: have_text
+    name: Invoice total
+    role: status
+  ears: WHEN express shipping is added to a quantity-2 tote cart with SAVE20 THEN
+    the invoice total SHALL be $185.00
+  id: E2
+goal: Verify that a quantity-2 tote cart with SAVE20 and express shipping yields a
+  $185.00 invoice total.
+id: b05-cart-quantity-with-coupon-and-shipping
+source:
+  type: repo
+  revision: 55bc79769447e32c4b33483bc9460b65bc24363f
+  files:
+  - demo/shop/src/scripts/shop.js
+  - demo/shop/src/scripts/store.js
+  - demo/shop/README.md
+  - demo/shop/src/pages/cart.astro
+  - demo/shop/src/pages/product/[slug].astro
+  - demo/shop/src/layouts/Base.astro
+  - demo/shop/src/scripts/checkout.js
+  - demo/shop/src/scripts/coupon.js
+  - demo/shop/src/scripts/invoice.js
+steps:
+- action: goto
+  url: '{{base_url}}/product/canvas-tote'
+- action: click
+  name: Add to cart
+  role: button
+- action: click
+  name: Add to cart
+  role: button
+- action: goto
+  url: '{{base_url}}/cart'
+- action: fill
+  label: Coupon code
+  value: SAVE20
+- action: click
+  name: Apply
+  role: button
+- action: click
+  name: Add express shipping
+  role: button
+timeout_s: 120
+title: Repeated add with coupon and express shipping totals correctly
+version: 1
+data_class: test

@@ -1,0 +1,3196 @@
+{
+  "schema": "varmistin.benchmark.v1",
+  "finished_at": "2026-12-23T23:08:40Z",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "temperature": 0.2,
+  "prompt_sha256": "sha256:77512cdb5f2090750d88cdfed5c150d7c110916e6408f78db81f79e82899acaf",
+  "platform": "Linux-7.0.14-12-pve-x86_64-with-glibc2.41",
+  "rounds": 2,
+  "coverage_rule": "machine: >=1 frozen scenario addresses the declared route (scenario_hits, frozen before runs); an independent review confirms the marking afterwards (design 15 §3)",
+  "metrics": {
+    "coverage": {
+      "covered": 11,
+      "total": 12,
+      "variants": {
+        "b01-charge-100": true,
+        "b02-reload-loses-discount": true,
+        "b03-coupon-case": true,
+        "b04-coupon-eligibility": true,
+        "b05-cart-quantity": true,
+        "b06-orders-authorization": true,
+        "b07-session-after-password-change": true,
+        "b08-api-invalid-json": true,
+        "b09-confirmation-price": false,
+        "b10-empty-name-validation": true,
+        "b11-shipping-invoice": true,
+        "b12-payment-error-hidden": true
+      },
+      "rule": "machine: >=1 frozen scenario addresses the declared route (scenario_hits, frozen before runs); an independent review confirms the marking afterwards (design 15 §3)"
+    },
+    "detection": {
+      "1": {
+        "detected": 10,
+        "total": 12,
+        "variants": [
+          "b01-charge-100",
+          "b02-reload-loses-discount",
+          "b04-coupon-eligibility",
+          "b05-cart-quantity",
+          "b06-orders-authorization",
+          "b07-session-after-password-change",
+          "b08-api-invalid-json",
+          "b10-empty-name-validation",
+          "b11-shipping-invoice",
+          "b12-payment-error-hidden"
+        ],
+        "of_covered": "10/11"
+      },
+      "2": {
+        "detected": 10,
+        "total": 12,
+        "variants": [
+          "b01-charge-100",
+          "b02-reload-loses-discount",
+          "b04-coupon-eligibility",
+          "b05-cart-quantity",
+          "b06-orders-authorization",
+          "b07-session-after-password-change",
+          "b08-api-invalid-json",
+          "b10-empty-name-validation",
+          "b11-shipping-invoice",
+          "b12-payment-error-hidden"
+        ],
+        "of_covered": "10/11"
+      }
+    },
+    "false_pass": {
+      "1": {
+        "passed": 2,
+        "total": 12,
+        "variants": [
+          "b03-coupon-case",
+          "b09-confirmation-price"
+        ]
+      },
+      "2": {
+        "passed": 2,
+        "total": 12,
+        "variants": [
+          "b03-coupon-case",
+          "b09-confirmation-price"
+        ]
+      }
+    },
+    "false_bug": {
+      "1": {
+        "bugs": 1,
+        "total": 1,
+        "runs": [
+          "r-20261223-221317-80ef"
+        ]
+      },
+      "2": {
+        "bugs": 1,
+        "total": 1,
+        "runs": [
+          "r-20261223-222602-f25b"
+        ]
+      }
+    },
+    "flaky": {
+      "1": {
+        "flaky": 0,
+        "scenario_runs": 48,
+        "ids": []
+      },
+      "2": {
+        "flaky": 0,
+        "scenario_runs": 48,
+        "ids": []
+      }
+    },
+    "median_seconds": {
+      "1": 36.2,
+      "2": 36.3,
+      "all": 36.2
+    },
+    "cost_eur": {
+      "1": 0.0,
+      "2": 0.0,
+      "generation_total": 0.001741,
+      "runs_total": 0.0,
+      "per_run": 6.7e-05
+    },
+    "tokens": {
+      "generation_input": 43247,
+      "generation_output": 10275,
+      "run_input": 0,
+      "run_output": 0
+    },
+    "run_errors": [],
+    "outcomes": {
+      "clean:bugs": 2,
+      "bug:bugs": 20,
+      "bug:passed": 4
+    }
+  },
+  "variants": {
+    "b01-charge-100": {
+      "patch": "demo/shop/patches/charge-100.patch",
+      "route": "/cart",
+      "family": "Displayed total 80,00 but the stored charge is 100",
+      "changed_files": [
+        "demo/shop/src/scripts/checkout.js"
+      ],
+      "driver": "browser",
+      "driver_reason": "browser code changed",
+      "accepted": [
+        {
+          "id": "b01-checkout-charge-with-express-shipping",
+          "generated_id": "checkout-charge-with-express-shipping",
+          "path": "benchmark/frozen/b01-charge-100/b01-checkout-charge-with-express-shipping.yaml",
+          "sha256": "sha256:f0133ae5826884563c769f3e3148ac062e56565be6b514f527b9dddae3d9095f",
+          "hits_route": true
+        },
+        {
+          "id": "b01-checkout-charge-without-coupon",
+          "generated_id": "checkout-charge-without-coupon",
+          "path": "benchmark/frozen/b01-charge-100/b01-checkout-charge-without-coupon.yaml",
+          "sha256": "sha256:33119881cb281defd0666f3c5af801c3253b4f68bf642e0f70c1ee3ef0baeda9",
+          "hits_route": true
+        },
+        {
+          "id": "b01-checkout-charge-rejects-invalid-coupon",
+          "generated_id": "checkout-charge-rejects-invalid-coupon",
+          "path": "benchmark/frozen/b01-charge-100/b01-checkout-charge-rejects-invalid-coupon.yaml",
+          "sha256": "sha256:0e210c9d109ee195a258436841132a44abc5e6026a021fbde4e722ae3fe09d1a",
+          "hits_route": true
+        }
+      ],
+      "rejected": [],
+      "calls": 1,
+      "usage": {
+        "llm_calls": 1,
+        "input_tokens": 2561,
+        "output_tokens": 1270,
+        "eur": 0.00016396
+      },
+      "error": null,
+      "coverage": true,
+      "coverage_marked_by": "machine (run.py scenario_hits, declared before runs)"
+    },
+    "b02-reload-loses-discount": {
+      "patch": "demo/shop/patches/reload-loses-discount.patch",
+      "route": "/cart",
+      "family": "Discount shows, then disappears on reload",
+      "changed_files": [
+        "demo/shop/src/scripts/shop.js"
+      ],
+      "driver": "browser",
+      "driver_reason": "browser code changed",
+      "accepted": [
+        {
+          "id": "b02-cart-coupon-persists-after-reload",
+          "generated_id": "cart-coupon-persists-after-reload",
+          "path": "benchmark/frozen/b02-reload-loses-discount/b02-cart-coupon-persists-after-reload.yaml",
+          "sha256": "sha256:2a5131b64e0ca14450cfeccb6a94977d18245e1ef90534e72b7421b03e7488bf",
+          "hits_route": true
+        },
+        {
+          "id": "b02-cart-invalid-coupon-rejected",
+          "generated_id": "cart-invalid-coupon-rejected",
+          "path": "benchmark/frozen/b02-reload-loses-discount/b02-cart-invalid-coupon-rejected.yaml",
+          "sha256": "sha256:541e4ae54b44c598daa337b34f9518f4ec6f9bce5c11ebf6f2da5e5efa881ff0",
+          "hits_route": true
+        },
+        {
+          "id": "b02-product-add-to-cart-updates-cart-count",
+          "generated_id": "product-add-to-cart-updates-cart-count",
+          "path": "benchmark/frozen/b02-reload-loses-discount/b02-product-add-to-cart-updates-cart-count.yaml",
+          "sha256": "sha256:95e38ab71f6e827a60741b95d1adab22a3a756705d9ca04fb90e30788f2c2462",
+          "hits_route": true
+        }
+      ],
+      "rejected": [],
+      "calls": 1,
+      "usage": {
+        "llm_calls": 1,
+        "input_tokens": 2609,
+        "output_tokens": 1177,
+        "eur": 0.00015629
+      },
+      "error": null,
+      "coverage": true,
+      "coverage_marked_by": "machine (run.py scenario_hits, declared before runs)"
+    },
+    "b03-coupon-case": {
+      "patch": "demo/shop/patches/coupon-case.patch",
+      "route": "/cart",
+      "family": "Coupon accepted with the wrong case, the wrong way round",
+      "changed_files": [
+        "demo/shop/src/scripts/coupon.js"
+      ],
+      "driver": "browser",
+      "driver_reason": "browser code changed",
+      "accepted": [
+        {
+          "id": "b03-coupon-invalid-code-rejected",
+          "generated_id": "coupon-invalid-code-rejected",
+          "path": "benchmark/frozen/b03-coupon-case/b03-coupon-invalid-code-rejected.yaml",
+          "sha256": "sha256:12696102bbc2da18cc10dba48bf7b3b2d6995c3b38f8a8b35fab0428c06850de",
+          "hits_route": true
+        }
+      ],
+      "rejected": [
+        {
+          "index": 0,
+          "id": "coupon-uppercase-save20-discount",
+          "problems": [
+            "L6: a validation change needs a negative or boundary criterion"
+          ]
+        },
+        {
+          "index": 1,
+          "id": "coupon-lowercase-save20-discount",
+          "problems": [
+            "L6: a validation change needs a negative or boundary criterion"
+          ]
+        }
+      ],
+      "calls": 2,
+      "usage": {
+        "llm_calls": 2,
+        "input_tokens": 6653,
+        "output_tokens": 1777,
+        "eur": 0.0002859
+      },
+      "error": null,
+      "coverage": true,
+      "coverage_marked_by": "machine (run.py scenario_hits, declared before runs)"
+    },
+    "b04-coupon-eligibility": {
+      "patch": "demo/shop/patches/coupon-eligibility.patch",
+      "route": "/cart",
+      "family": "Coupon accepted for a wrong product",
+      "changed_files": [
+        "demo/shop/src/scripts/coupon.js"
+      ],
+      "driver": "browser",
+      "driver_reason": "browser code changed",
+      "accepted": [
+        {
+          "id": "b04-coupon-rejected-for-ineligible-items",
+          "generated_id": "coupon-rejected-for-ineligible-items",
+          "path": "benchmark/frozen/b04-coupon-eligibility/b04-coupon-rejected-for-ineligible-items.yaml",
+          "sha256": "sha256:e7d1fedf692d9b36555a9ad24a220a2ded8a3414dbb80ccb48b069fbdb3b49c1",
+          "hits_route": true
+        },
+        {
+          "id": "b04-coupon-invalid-code-rejected",
+          "generated_id": "coupon-invalid-code-rejected",
+          "path": "benchmark/frozen/b04-coupon-eligibility/b04-coupon-invalid-code-rejected.yaml",
+          "sha256": "sha256:630b493ad6616e4617c81c74cdd0ded5ba81fa2a11fdbdaa32ed2f7b9df38121",
+          "hits_route": true
+        }
+      ],
+      "rejected": [],
+      "calls": 1,
+      "usage": {
+        "llm_calls": 1,
+        "input_tokens": 3935,
+        "output_tokens": 670,
+        "eur": 0.00013404
+      },
+      "error": null,
+      "coverage": true,
+      "coverage_marked_by": "machine (run.py scenario_hits, declared before runs)"
+    },
+    "b05-cart-quantity": {
+      "patch": "demo/shop/patches/cart-quantity.patch",
+      "route": "/cart",
+      "family": "Cart quantity does not update when a product is added twice",
+      "changed_files": [
+        "demo/shop/src/scripts/shop.js"
+      ],
+      "driver": "browser",
+      "driver_reason": "browser code changed",
+      "accepted": [
+        {
+          "id": "b05-add-same-product-twice-increments-quantity",
+          "generated_id": "add-same-product-twice-increments-quantity",
+          "path": "benchmark/frozen/b05-cart-quantity/b05-add-same-product-twice-increments-quantity.yaml",
+          "sha256": "sha256:c37468975fa04db6e8e37c9af48b9c128a2de3b007d2210c0691b9b60579b143",
+          "hits_route": true
+        },
+        {
+          "id": "b05-add-same-product-twice-then-checkout-charge",
+          "generated_id": "add-same-product-twice-then-checkout-charge",
+          "path": "benchmark/frozen/b05-cart-quantity/b05-add-same-product-twice-then-checkout-charge.yaml",
+          "sha256": "sha256:895b79baf67f1ba56ddc5e125d39ac8059a0e413a6d7fe95db5c3424a8f8b236",
+          "hits_route": true
+        },
+        {
+          "id": "b05-add-same-product-twice-persists-after-reload",
+          "generated_id": "add-same-product-twice-persists-after-reload",
+          "path": "benchmark/frozen/b05-cart-quantity/b05-add-same-product-twice-persists-after-reload.yaml",
+          "sha256": "sha256:e0742738059ab02bc51320d2f1bcf35a5af3a1aebc983255531674a5ce9ebba4",
+          "hits_route": true
+        }
+      ],
+      "rejected": [],
+      "calls": 1,
+      "usage": {
+        "llm_calls": 1,
+        "input_tokens": 3889,
+        "output_tokens": 778,
+        "eur": 0.00014313
+      },
+      "error": null,
+      "coverage": true,
+      "coverage_marked_by": "machine (run.py scenario_hits, declared before runs)"
+    },
+    "b06-orders-authorization": {
+      "patch": "demo/shop/patches/orders-authorization.patch",
+      "route": "/orders",
+      "family": "Signed-in user sees another user's order",
+      "changed_files": [
+        "demo/shop/src/scripts/orders.js"
+      ],
+      "driver": "browser",
+      "driver_reason": "browser code changed",
+      "accepted": [
+        {
+          "id": "b06-orders-list-only-signed-in-users-orders",
+          "generated_id": "orders-list-only-signed-in-users-orders",
+          "path": "benchmark/frozen/b06-orders-authorization/b06-orders-list-only-signed-in-users-orders.yaml",
+          "sha256": "sha256:fce6f708f4d818255ae00efea89ec83033aeae07ce8ad252acfcedd2f2d263df",
+          "hits_route": true
+        },
+        {
+          "id": "b06-orders-list-for-second-account-is-isolated",
+          "generated_id": "orders-list-for-second-account-is-isolated",
+          "path": "benchmark/frozen/b06-orders-authorization/b06-orders-list-for-second-account-is-isolated.yaml",
+          "sha256": "sha256:0ffc2ed2a0e220356279ca767b3f6a9ec26bfb1058adb753b06355d2d3035f58",
+          "hits_route": true
+        }
+      ],
+      "rejected": [],
+      "calls": 1,
+      "usage": {
+        "llm_calls": 1,
+        "input_tokens": 2003,
+        "output_tokens": 1042,
+        "eur": 0.00013272
+      },
+      "error": null,
+      "coverage": true,
+      "coverage_marked_by": "machine (run.py scenario_hits, declared before runs)"
+    },
+    "b07-session-after-password-change": {
+      "patch": "demo/shop/patches/session-after-password-change.patch",
+      "route": "/account",
+      "family": "Password change saves but the old session stays valid",
+      "changed_files": [
+        "demo/shop/src/scripts/account.js"
+      ],
+      "driver": "browser",
+      "driver_reason": "browser code changed",
+      "accepted": [
+        {
+          "id": "b07-password-change-ends-session",
+          "generated_id": "password-change-ends-session",
+          "path": "benchmark/frozen/b07-session-after-password-change/b07-password-change-ends-session.yaml",
+          "sha256": "sha256:8c071f3c41581151ae4de5e9349d26475b569779e11a3744c77b8e0e42204373",
+          "hits_route": true
+        }
+      ],
+      "rejected": [],
+      "calls": 1,
+      "usage": {
+        "llm_calls": 1,
+        "input_tokens": 3276,
+        "output_tokens": 314,
+        "eur": 8.917e-05
+      },
+      "error": null,
+      "coverage": true,
+      "coverage_marked_by": "machine (run.py scenario_hits, declared before runs)"
+    },
+    "b08-api-invalid-json": {
+      "patch": "demo/shop/patches/api-invalid-json.patch",
+      "route": "/api/order.json",
+      "family": "API returns 200 with an invalid JSON body",
+      "changed_files": [
+        "demo/shop/src/pages/api/order.json.ts"
+      ],
+      "driver": "http",
+      "driver_reason": "an API handler changed",
+      "accepted": [
+        {
+          "id": "b08-order-json-rejects-invalid-payload",
+          "generated_id": "order-json-rejects-invalid-payload",
+          "path": "benchmark/frozen/b08-api-invalid-json/b08-order-json-rejects-invalid-payload.yaml",
+          "sha256": "sha256:e0de3e9107914a6ae807f2004b4112a03e3592801db167b716d809a8c5de5059",
+          "hits_route": true
+        },
+        {
+          "id": "b08-order-json-body-is-parseable",
+          "generated_id": "order-json-body-is-parseable",
+          "path": "benchmark/frozen/b08-api-invalid-json/b08-order-json-body-is-parseable.yaml",
+          "sha256": "sha256:8989b61131a081f66c890c464bb99b1d26bccc587cd0a6859c5c386888c7914d",
+          "hits_route": true
+        }
+      ],
+      "rejected": [],
+      "calls": 1,
+      "usage": {
+        "llm_calls": 1,
+        "input_tokens": 3311,
+        "output_tokens": 443,
+        "eur": 0.00010168
+      },
+      "error": null,
+      "coverage": true,
+      "coverage_marked_by": "machine (run.py scenario_hits, declared before runs)"
+    },
+    "b09-confirmation-price": {
+      "patch": "demo/shop/patches/confirmation-price.patch",
+      "route": "/order",
+      "family": "Confirmation shows a wrong price while the stored order is right",
+      "changed_files": [
+        "demo/shop/src/scripts/confirmation.js"
+      ],
+      "driver": "browser",
+      "driver_reason": "browser code changed",
+      "accepted": [
+        {
+          "id": "b09-confirmation-shows-discounted-order-total",
+          "generated_id": "confirmation-shows-discounted-order-total",
+          "path": "benchmark/frozen/b09-confirmation-price/b09-confirmation-shows-discounted-order-total.yaml",
+          "sha256": "sha256:f4902a76142889a85b4307efdceebb9c43304a83f1fdac5e3224fc0bdcf80c09",
+          "hits_route": false
+        },
+        {
+          "id": "b09-confirmation-total-survives-reload",
+          "generated_id": "confirmation-total-survives-reload",
+          "path": "benchmark/frozen/b09-confirmation-price/b09-confirmation-total-survives-reload.yaml",
+          "sha256": "sha256:b6f5b581295f9b91b46b16b6fc99d935a6f6197b72c02042bf731056e3dd6938",
+          "hits_route": false
+        }
+      ],
+      "rejected": [],
+      "calls": 1,
+      "usage": {
+        "llm_calls": 1,
+        "input_tokens": 2012,
+        "output_tokens": 567,
+        "eur": 8.918e-05
+      },
+      "error": null,
+      "coverage": false,
+      "coverage_marked_by": "machine (run.py scenario_hits, declared before runs)"
+    },
+    "b10-empty-name-validation": {
+      "patch": "demo/shop/patches/empty-name-validation.patch",
+      "route": "/cart",
+      "family": "Form validation bypassed with an empty name",
+      "changed_files": [
+        "demo/shop/src/scripts/checkout.js"
+      ],
+      "driver": "browser",
+      "driver_reason": "browser code changed",
+      "accepted": [
+        {
+          "id": "b10-checkout-blank-name-rejected",
+          "generated_id": "checkout-blank-name-rejected",
+          "path": "benchmark/frozen/b10-empty-name-validation/b10-checkout-blank-name-rejected.yaml",
+          "sha256": "sha256:72b7083361e66974b5234f6514a59a0e7b6ec2c42b939b8c6b5b2efa42369b14",
+          "hits_route": true
+        }
+      ],
+      "rejected": [],
+      "calls": 2,
+      "usage": {
+        "llm_calls": 2,
+        "input_tokens": 7831,
+        "output_tokens": 1044,
+        "eur": 0.00024014
+      },
+      "error": null,
+      "coverage": true,
+      "coverage_marked_by": "machine (run.py scenario_hits, declared before runs)"
+    },
+    "b11-shipping-invoice": {
+      "patch": "demo/shop/patches/shipping-invoice.patch",
+      "route": "/cart",
+      "family": "Invoice total wrong when the shipping fee is added",
+      "changed_files": [
+        "demo/shop/src/scripts/invoice.js"
+      ],
+      "driver": "browser",
+      "driver_reason": "browser code changed",
+      "accepted": [
+        {
+          "id": "b11-invoice-total-includes-express-shipping",
+          "generated_id": "invoice-total-includes-express-shipping",
+          "path": "benchmark/frozen/b11-shipping-invoice/b11-invoice-total-includes-express-shipping.yaml",
+          "sha256": "sha256:2ac6cfd04900820a7e1d2778900f3977f944a8a3c745064a0d8260f3dea36262",
+          "hits_route": true
+        },
+        {
+          "id": "b11-invoice-total-with-discount-and-shipping",
+          "generated_id": "invoice-total-with-discount-and-shipping",
+          "path": "benchmark/frozen/b11-shipping-invoice/b11-invoice-total-with-discount-and-shipping.yaml",
+          "sha256": "sha256:c3b046f5ca3774f9fda03a8f8c203a75069a1f5d81c7c2a29cf2c6f069c24e66",
+          "hits_route": true
+        },
+        {
+          "id": "b11-invoice-total-without-shipping",
+          "generated_id": "invoice-total-without-shipping",
+          "path": "benchmark/frozen/b11-shipping-invoice/b11-invoice-total-without-shipping.yaml",
+          "sha256": "sha256:670d0a074b36152508709c06f526586feb365602bed4027adc95545f27a0c443",
+          "hits_route": true
+        }
+      ],
+      "rejected": [],
+      "calls": 1,
+      "usage": {
+        "llm_calls": 1,
+        "input_tokens": 2568,
+        "output_tokens": 747,
+        "eur": 0.00011598
+      },
+      "error": null,
+      "coverage": true,
+      "coverage_marked_by": "machine (run.py scenario_hits, declared before runs)"
+    },
+    "b12-payment-error-hidden": {
+      "patch": "demo/shop/patches/payment-error-hidden.patch",
+      "route": "/cart",
+      "family": "No visible error message when the payment fails",
+      "changed_files": [
+        "demo/shop/src/scripts/checkout.js"
+      ],
+      "driver": "browser",
+      "driver_reason": "browser code changed",
+      "accepted": [
+        {
+          "id": "b12-checkout-failing-payment-is-rejected",
+          "generated_id": "checkout-failing-payment-is-rejected",
+          "path": "benchmark/frozen/b12-payment-error-hidden/b12-checkout-failing-payment-is-rejected.yaml",
+          "sha256": "sha256:c408160b248a9dc4c0631449c819fa307639baf5a4fbb584e3d1fe18d9cf5b5f",
+          "hits_route": true
+        }
+      ],
+      "rejected": [],
+      "calls": 1,
+      "usage": {
+        "llm_calls": 1,
+        "input_tokens": 2599,
+        "output_tokens": 446,
+        "eur": 8.885e-05
+      },
+      "error": null,
+      "coverage": true,
+      "coverage_marked_by": "machine (run.py scenario_hits, declared before runs)"
+    }
+  },
+  "runs": [
+    {
+      "round": 1,
+      "variant": "clean",
+      "kind": "clean",
+      "seconds": 303.0,
+      "process_exit": 2,
+      "scenarios_requested": 24,
+      "run_id": "r-20261223-221317-80ef",
+      "outcome": "bugs",
+      "cost": {
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "eur": 0.0
+      },
+      "blocked": null,
+      "timings": {
+        "inspect": 0.331,
+        "start": 0.644,
+        "ready": 2.397,
+        "fixtures": 0.0,
+        "selftest": 0.313,
+        "prepare": 3.369,
+        "generate": 0.004,
+        "test": 298.177,
+        "aggregate": 0.03,
+        "publish": 0.0
+      },
+      "env": {
+        "image_digest": "sha256:2847a0d37c9ee8ae3ab3480e08eecd7e6b3144a394f3d764c20497c14455bf98",
+        "network": "internal"
+      },
+      "revision": {
+        "head": "68f9eb183bca8f307efe7df301ca750ee3ca2f66",
+        "dirty": true,
+        "patch_sha256": "sha256:c63a105b722e5a5980cd15efe8603139f7a7d5848dd466f7ea8eebf4bd006d96",
+        "branch": "main"
+      },
+      "scenarios": [
+        {
+          "id": "b01-checkout-charge-rejects-invalid-coupon",
+          "outcome": "passed",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "id": "b01-checkout-charge-with-express-shipping",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            }
+          ]
+        },
+        {
+          "id": "b01-checkout-charge-without-coupon",
+          "outcome": "passed",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "id": "b02-cart-coupon-persists-after-reload",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "id": "b02-cart-invalid-coupon-rejected",
+          "outcome": "passed",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "id": "b02-product-add-to-cart-updates-cart-count",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "id": "b03-coupon-invalid-code-rejected",
+          "outcome": "passed",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "id": "b04-coupon-invalid-code-rejected",
+          "outcome": "passed",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            },
+            {
+              "id": "E3",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "id": "b04-coupon-rejected-for-ineligible-items",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E3",
+              "outcome": "bugs"
+            }
+          ]
+        },
+        {
+          "id": "b05-add-same-product-twice-increments-quantity",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "id": "b05-add-same-product-twice-persists-after-reload",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            }
+          ]
+        },
+        {
+          "id": "b05-add-same-product-twice-then-checkout-charge",
+          "outcome": "passed",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "id": "b06-orders-list-for-second-account-is-isolated",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E3",
+              "outcome": "bugs"
+            }
+          ]
+        },
+        {
+          "id": "b06-orders-list-only-signed-in-users-orders",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E3",
+              "outcome": "bugs"
+            }
+          ]
+        },
+        {
+          "id": "b07-password-change-ends-session",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            }
+          ]
+        },
+        {
+          "id": "b08-order-json-body-is-parseable",
+          "outcome": "passed",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "id": "b08-order-json-rejects-invalid-payload",
+          "outcome": "passed",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "id": "b09-confirmation-shows-discounted-order-total",
+          "outcome": "passed",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "id": "b09-confirmation-total-survives-reload",
+          "outcome": "passed",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "id": "b10-checkout-blank-name-rejected",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            }
+          ]
+        },
+        {
+          "id": "b11-invoice-total-includes-express-shipping",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            }
+          ]
+        },
+        {
+          "id": "b11-invoice-total-with-discount-and-shipping",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            }
+          ]
+        },
+        {
+          "id": "b11-invoice-total-without-shipping",
+          "outcome": "passed",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "id": "b12-checkout-failing-payment-is-rejected",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            }
+          ]
+        }
+      ],
+      "generated_not_run": []
+    },
+    {
+      "round": 1,
+      "variant": "b01-charge-100",
+      "kind": "bug",
+      "seconds": 26.9,
+      "process_exit": 2,
+      "scenarios_requested": 3,
+      "run_id": "r-20261223-221820-0001",
+      "outcome": "bugs",
+      "cost": {
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "eur": 0.0
+      },
+      "blocked": null,
+      "timings": {
+        "inspect": 0.78,
+        "start": 0.472,
+        "ready": 2.342,
+        "fixtures": 0.0,
+        "selftest": 0.3,
+        "prepare": 3.13,
+        "generate": 0.0,
+        "test": 22.101,
+        "aggregate": 0.018,
+        "publish": 0.0
+      },
+      "env": {
+        "image_digest": "sha256:2847a0d37c9ee8ae3ab3480e08eecd7e6b3144a394f3d764c20497c14455bf98",
+        "network": "internal"
+      },
+      "revision": {
+        "head": "68f9eb183bca8f307efe7df301ca750ee3ca2f66",
+        "dirty": true,
+        "patch_sha256": "sha256:437ac0c430a19e00a971ec910c641ddc70d72ade8401a73bdb515242141fb449",
+        "branch": "main"
+      },
+      "scenarios": [
+        {
+          "id": "b01-checkout-charge-rejects-invalid-coupon",
+          "outcome": "passed",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "id": "b01-checkout-charge-with-express-shipping",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            }
+          ]
+        },
+        {
+          "id": "b01-checkout-charge-without-coupon",
+          "outcome": "passed",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        }
+      ],
+      "generated_not_run": []
+    },
+    {
+      "round": 1,
+      "variant": "b02-reload-loses-discount",
+      "kind": "bug",
+      "seconds": 50.6,
+      "process_exit": 2,
+      "scenarios_requested": 3,
+      "run_id": "r-20261223-221847-8069",
+      "outcome": "bugs",
+      "cost": {
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "eur": 0.0
+      },
+      "blocked": null,
+      "timings": {
+        "inspect": 0.774,
+        "start": 0.468,
+        "ready": 2.201,
+        "fixtures": 0.0,
+        "selftest": 0.292,
+        "prepare": 2.977,
+        "generate": 0.001,
+        "test": 45.849,
+        "aggregate": 0.019,
+        "publish": 0.0
+      },
+      "env": {
+        "image_digest": "sha256:2847a0d37c9ee8ae3ab3480e08eecd7e6b3144a394f3d764c20497c14455bf98",
+        "network": "internal"
+      },
+      "revision": {
+        "head": "68f9eb183bca8f307efe7df301ca750ee3ca2f66",
+        "dirty": true,
+        "patch_sha256": "sha256:5e49cfbdbfb06d738272bc6c8b9ff7197ce8c64872620274802224483d4d5a71",
+        "branch": "main"
+      },
+      "scenarios": [
+        {
+          "id": "b02-cart-coupon-persists-after-reload",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            }
+          ]
+        },
+        {
+          "id": "b02-cart-invalid-coupon-rejected",
+          "outcome": "passed",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "id": "b02-product-add-to-cart-updates-cart-count",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        }
+      ],
+      "generated_not_run": []
+    },
+    {
+      "round": 1,
+      "variant": "b03-coupon-case",
+      "kind": "bug",
+      "seconds": 7.6,
+      "process_exit": 0,
+      "scenarios_requested": 1,
+      "run_id": "r-20261223-221938-187a",
+      "outcome": "passed",
+      "cost": {
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "eur": 0.0
+      },
+      "blocked": null,
+      "timings": {
+        "inspect": 0.776,
+        "start": 0.498,
+        "ready": 2.216,
+        "fixtures": 0.0,
+        "selftest": 0.294,
+        "prepare": 3.023,
+        "generate": 0.0,
+        "test": 2.9,
+        "aggregate": 0.017,
+        "publish": 0.0
+      },
+      "env": {
+        "image_digest": "sha256:2847a0d37c9ee8ae3ab3480e08eecd7e6b3144a394f3d764c20497c14455bf98",
+        "network": "internal"
+      },
+      "revision": {
+        "head": "68f9eb183bca8f307efe7df301ca750ee3ca2f66",
+        "dirty": true,
+        "patch_sha256": "sha256:d8672df1e911bafc6d5109e554ce132534c6a11e4b46adbca8be5e60cc0cdb9c",
+        "branch": "main"
+      },
+      "scenarios": [
+        {
+          "id": "b03-coupon-invalid-code-rejected",
+          "outcome": "passed",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        }
+      ],
+      "generated_not_run": []
+    },
+    {
+      "round": 1,
+      "variant": "b04-coupon-eligibility",
+      "kind": "bug",
+      "seconds": 44.9,
+      "process_exit": 2,
+      "scenarios_requested": 2,
+      "run_id": "r-20261223-221945-1f5c",
+      "outcome": "bugs",
+      "cost": {
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "eur": 0.0
+      },
+      "blocked": null,
+      "timings": {
+        "inspect": 0.779,
+        "start": 0.473,
+        "ready": 2.14,
+        "fixtures": 0.0,
+        "selftest": 0.298,
+        "prepare": 2.922,
+        "generate": 0.0,
+        "test": 40.299,
+        "aggregate": 0.025,
+        "publish": 0.0
+      },
+      "env": {
+        "image_digest": "sha256:2847a0d37c9ee8ae3ab3480e08eecd7e6b3144a394f3d764c20497c14455bf98",
+        "network": "internal"
+      },
+      "revision": {
+        "head": "68f9eb183bca8f307efe7df301ca750ee3ca2f66",
+        "dirty": true,
+        "patch_sha256": "sha256:d219b5fe044a878a7b2d4f05ae2bc495b168b8b1db2aa213ce84a0168dfaa0e3",
+        "branch": "main"
+      },
+      "scenarios": [
+        {
+          "id": "b04-coupon-invalid-code-rejected",
+          "outcome": "passed",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            },
+            {
+              "id": "E3",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "id": "b04-coupon-rejected-for-ineligible-items",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E3",
+              "outcome": "bugs"
+            }
+          ]
+        }
+      ],
+      "generated_not_run": []
+    },
+    {
+      "round": 1,
+      "variant": "b05-cart-quantity",
+      "kind": "bug",
+      "seconds": 88.6,
+      "process_exit": 2,
+      "scenarios_requested": 3,
+      "run_id": "r-20261223-222030-2f0c",
+      "outcome": "bugs",
+      "cost": {
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "eur": 0.0
+      },
+      "blocked": null,
+      "timings": {
+        "inspect": 0.795,
+        "start": 0.457,
+        "ready": 2.152,
+        "fixtures": 0.0,
+        "selftest": 0.322,
+        "prepare": 2.943,
+        "generate": 0.0,
+        "test": 83.862,
+        "aggregate": 0.017,
+        "publish": 0.0
+      },
+      "env": {
+        "image_digest": "sha256:2847a0d37c9ee8ae3ab3480e08eecd7e6b3144a394f3d764c20497c14455bf98",
+        "network": "internal"
+      },
+      "revision": {
+        "head": "68f9eb183bca8f307efe7df301ca750ee3ca2f66",
+        "dirty": true,
+        "patch_sha256": "sha256:da3ba5699e07a8bf00e03af3d3646160ef6fe5dd146ad4bf0b12d6799305d1a2",
+        "branch": "main"
+      },
+      "scenarios": [
+        {
+          "id": "b05-add-same-product-twice-increments-quantity",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            }
+          ]
+        },
+        {
+          "id": "b05-add-same-product-twice-persists-after-reload",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            }
+          ]
+        },
+        {
+          "id": "b05-add-same-product-twice-then-checkout-charge",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            }
+          ]
+        }
+      ],
+      "generated_not_run": []
+    },
+    {
+      "round": 1,
+      "variant": "b06-orders-authorization",
+      "kind": "bug",
+      "seconds": 80.7,
+      "process_exit": 2,
+      "scenarios_requested": 2,
+      "run_id": "r-20261223-222159-7cc2",
+      "outcome": "bugs",
+      "cost": {
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "eur": 0.0
+      },
+      "blocked": null,
+      "timings": {
+        "inspect": 0.8,
+        "start": 0.503,
+        "ready": 2.268,
+        "fixtures": 0.0,
+        "selftest": 0.304,
+        "prepare": 3.088,
+        "generate": 0.0,
+        "test": 75.901,
+        "aggregate": 0.017,
+        "publish": 0.0
+      },
+      "env": {
+        "image_digest": "sha256:2847a0d37c9ee8ae3ab3480e08eecd7e6b3144a394f3d764c20497c14455bf98",
+        "network": "internal"
+      },
+      "revision": {
+        "head": "68f9eb183bca8f307efe7df301ca750ee3ca2f66",
+        "dirty": true,
+        "patch_sha256": "sha256:e7e5c6973da443915974d164952b4415d452030ff830270665ee4788c2093e97",
+        "branch": "main"
+      },
+      "scenarios": [
+        {
+          "id": "b06-orders-list-for-second-account-is-isolated",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E3",
+              "outcome": "bugs"
+            }
+          ]
+        },
+        {
+          "id": "b06-orders-list-only-signed-in-users-orders",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E3",
+              "outcome": "bugs"
+            }
+          ]
+        }
+      ],
+      "generated_not_run": []
+    },
+    {
+      "round": 1,
+      "variant": "b07-session-after-password-change",
+      "kind": "bug",
+      "seconds": 36.2,
+      "process_exit": 2,
+      "scenarios_requested": 1,
+      "run_id": "r-20261223-222320-7af5",
+      "outcome": "bugs",
+      "cost": {
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "eur": 0.0
+      },
+      "blocked": null,
+      "timings": {
+        "inspect": 0.826,
+        "start": 0.502,
+        "ready": 2.237,
+        "fixtures": 0.0,
+        "selftest": 0.29,
+        "prepare": 3.042,
+        "generate": 0.0,
+        "test": 31.472,
+        "aggregate": 0.016,
+        "publish": 0.0
+      },
+      "env": {
+        "image_digest": "sha256:2847a0d37c9ee8ae3ab3480e08eecd7e6b3144a394f3d764c20497c14455bf98",
+        "network": "internal"
+      },
+      "revision": {
+        "head": "68f9eb183bca8f307efe7df301ca750ee3ca2f66",
+        "dirty": true,
+        "patch_sha256": "sha256:99ed03c764f2e18dbf63f0471e28326e1ac018c924ecf37b49c70d123d07a526",
+        "branch": "main"
+      },
+      "scenarios": [
+        {
+          "id": "b07-password-change-ends-session",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            }
+          ]
+        }
+      ],
+      "generated_not_run": []
+    },
+    {
+      "round": 1,
+      "variant": "b08-api-invalid-json",
+      "kind": "bug",
+      "seconds": 5.2,
+      "process_exit": 2,
+      "scenarios_requested": 2,
+      "run_id": "r-20261223-222356-5e27",
+      "outcome": "bugs",
+      "cost": {
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "eur": 0.0
+      },
+      "blocked": null,
+      "timings": {
+        "inspect": 0.793,
+        "start": 0.507,
+        "ready": 2.066,
+        "fixtures": 0.0,
+        "selftest": 0.299,
+        "prepare": 2.889,
+        "generate": 0.001,
+        "test": 0.652,
+        "aggregate": 0.016,
+        "publish": 0.0
+      },
+      "env": {
+        "image_digest": "sha256:2847a0d37c9ee8ae3ab3480e08eecd7e6b3144a394f3d764c20497c14455bf98",
+        "network": "internal"
+      },
+      "revision": {
+        "head": "68f9eb183bca8f307efe7df301ca750ee3ca2f66",
+        "dirty": true,
+        "patch_sha256": "sha256:8be6a12fac449a89c65467740525415287a594e7478ccebbeba075e614ef8543",
+        "branch": "main"
+      },
+      "scenarios": [
+        {
+          "id": "b08-order-json-body-is-parseable",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            }
+          ]
+        },
+        {
+          "id": "b08-order-json-rejects-invalid-payload",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            }
+          ]
+        }
+      ],
+      "generated_not_run": []
+    },
+    {
+      "round": 1,
+      "variant": "b09-confirmation-price",
+      "kind": "bug",
+      "seconds": 11.1,
+      "process_exit": 0,
+      "scenarios_requested": 2,
+      "run_id": "r-20261223-222401-0cd9",
+      "outcome": "passed",
+      "cost": {
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "eur": 0.0
+      },
+      "blocked": null,
+      "timings": {
+        "inspect": 0.806,
+        "start": 0.468,
+        "ready": 1.988,
+        "fixtures": 0.0,
+        "selftest": 0.293,
+        "prepare": 2.762,
+        "generate": 0.0,
+        "test": 6.448,
+        "aggregate": 0.024,
+        "publish": 0.0
+      },
+      "env": {
+        "image_digest": "sha256:2847a0d37c9ee8ae3ab3480e08eecd7e6b3144a394f3d764c20497c14455bf98",
+        "network": "internal"
+      },
+      "revision": {
+        "head": "68f9eb183bca8f307efe7df301ca750ee3ca2f66",
+        "dirty": true,
+        "patch_sha256": "sha256:7a2041a95562c7eac7c021714e961378264ef8fa97de2d269d4a6a647cdba833",
+        "branch": "main"
+      },
+      "scenarios": [
+        {
+          "id": "b09-confirmation-shows-discounted-order-total",
+          "outcome": "passed",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "id": "b09-confirmation-total-survives-reload",
+          "outcome": "passed",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        }
+      ],
+      "generated_not_run": []
+    },
+    {
+      "round": 1,
+      "variant": "b10-empty-name-validation",
+      "kind": "bug",
+      "seconds": 32.5,
+      "process_exit": 2,
+      "scenarios_requested": 1,
+      "run_id": "r-20261223-222413-422d",
+      "outcome": "bugs",
+      "cost": {
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "eur": 0.0
+      },
+      "blocked": null,
+      "timings": {
+        "inspect": 0.917,
+        "start": 0.717,
+        "ready": 2.382,
+        "fixtures": 0.0,
+        "selftest": 0.342,
+        "prepare": 3.477,
+        "generate": 0.0,
+        "test": 26.808,
+        "aggregate": 0.016,
+        "publish": 0.0
+      },
+      "env": {
+        "image_digest": "sha256:2847a0d37c9ee8ae3ab3480e08eecd7e6b3144a394f3d764c20497c14455bf98",
+        "network": "internal"
+      },
+      "revision": {
+        "head": "68f9eb183bca8f307efe7df301ca750ee3ca2f66",
+        "dirty": true,
+        "patch_sha256": "sha256:466b4d7f0d0d2b00a03c51ee2ff492fb88ddc450fc5598ce99ac269cd602b5fc",
+        "branch": "main"
+      },
+      "scenarios": [
+        {
+          "id": "b10-checkout-blank-name-rejected",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            }
+          ]
+        }
+      ],
+      "generated_not_run": []
+    },
+    {
+      "round": 1,
+      "variant": "b11-shipping-invoice",
+      "kind": "bug",
+      "seconds": 49.9,
+      "process_exit": 2,
+      "scenarios_requested": 3,
+      "run_id": "r-20261223-222445-b7aa",
+      "outcome": "bugs",
+      "cost": {
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "eur": 0.0
+      },
+      "blocked": null,
+      "timings": {
+        "inspect": 0.814,
+        "start": 0.475,
+        "ready": 2.013,
+        "fixtures": 0.0,
+        "selftest": 0.296,
+        "prepare": 2.797,
+        "generate": 0.0,
+        "test": 45.359,
+        "aggregate": 0.018,
+        "publish": 0.0
+      },
+      "env": {
+        "image_digest": "sha256:2847a0d37c9ee8ae3ab3480e08eecd7e6b3144a394f3d764c20497c14455bf98",
+        "network": "internal"
+      },
+      "revision": {
+        "head": "68f9eb183bca8f307efe7df301ca750ee3ca2f66",
+        "dirty": true,
+        "patch_sha256": "sha256:9c63ddff68f015ffce55c98f0f10208682bb67996043dc8f1fa0614cb5353052",
+        "branch": "main"
+      },
+      "scenarios": [
+        {
+          "id": "b11-invoice-total-includes-express-shipping",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            }
+          ]
+        },
+        {
+          "id": "b11-invoice-total-with-discount-and-shipping",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            }
+          ]
+        },
+        {
+          "id": "b11-invoice-total-without-shipping",
+          "outcome": "passed",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        }
+      ],
+      "generated_not_run": []
+    },
+    {
+      "round": 1,
+      "variant": "b12-payment-error-hidden",
+      "kind": "bug",
+      "seconds": 21.7,
+      "process_exit": 2,
+      "scenarios_requested": 1,
+      "run_id": "r-20261223-222535-23b5",
+      "outcome": "bugs",
+      "cost": {
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "eur": 0.0
+      },
+      "blocked": null,
+      "timings": {
+        "inspect": 0.813,
+        "start": 0.508,
+        "ready": 2.093,
+        "fixtures": 0.0,
+        "selftest": 0.328,
+        "prepare": 2.941,
+        "generate": 0.0,
+        "test": 17.078,
+        "aggregate": 0.018,
+        "publish": 0.0
+      },
+      "env": {
+        "image_digest": "sha256:2847a0d37c9ee8ae3ab3480e08eecd7e6b3144a394f3d764c20497c14455bf98",
+        "network": "internal"
+      },
+      "revision": {
+        "head": "68f9eb183bca8f307efe7df301ca750ee3ca2f66",
+        "dirty": true,
+        "patch_sha256": "sha256:d2ff59c1a9b06b0c0f83aeb8cd2b91c515dd7a67732d5e7182bd8ce77436a22b",
+        "branch": "main"
+      },
+      "scenarios": [
+        {
+          "id": "b12-checkout-failing-payment-is-rejected",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        }
+      ],
+      "generated_not_run": []
+    },
+    {
+      "round": 2,
+      "variant": "clean",
+      "kind": "clean",
+      "seconds": 301.9,
+      "process_exit": 2,
+      "scenarios_requested": 24,
+      "run_id": "r-20261223-222602-f25b",
+      "outcome": "bugs",
+      "cost": {
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "eur": 0.0
+      },
+      "blocked": null,
+      "timings": {
+        "inspect": 0.424,
+        "start": 0.497,
+        "ready": 2.108,
+        "fixtures": 0.0,
+        "selftest": 0.302,
+        "prepare": 2.92,
+        "generate": 0.003,
+        "test": 297.248,
+        "aggregate": 0.031,
+        "publish": 0.0
+      },
+      "env": {
+        "image_digest": "sha256:70dfcf4d49feaaeaacd8cbfef1e896d8f5047bfb48b391f4b3034a6a5ac84cc6",
+        "network": "internal"
+      },
+      "revision": {
+        "head": "68f9eb183bca8f307efe7df301ca750ee3ca2f66",
+        "dirty": true,
+        "patch_sha256": "sha256:c78c3120641cce19b2d228739f4261726d8bd4c10b14315e9b5fc1f01e4a255f",
+        "branch": "main"
+      },
+      "scenarios": [
+        {
+          "id": "b01-checkout-charge-rejects-invalid-coupon",
+          "outcome": "passed",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "id": "b01-checkout-charge-with-express-shipping",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            }
+          ]
+        },
+        {
+          "id": "b01-checkout-charge-without-coupon",
+          "outcome": "passed",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "id": "b02-cart-coupon-persists-after-reload",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "id": "b02-cart-invalid-coupon-rejected",
+          "outcome": "passed",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "id": "b02-product-add-to-cart-updates-cart-count",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "id": "b03-coupon-invalid-code-rejected",
+          "outcome": "passed",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "id": "b04-coupon-invalid-code-rejected",
+          "outcome": "passed",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            },
+            {
+              "id": "E3",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "id": "b04-coupon-rejected-for-ineligible-items",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E3",
+              "outcome": "bugs"
+            }
+          ]
+        },
+        {
+          "id": "b05-add-same-product-twice-increments-quantity",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "id": "b05-add-same-product-twice-persists-after-reload",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            }
+          ]
+        },
+        {
+          "id": "b05-add-same-product-twice-then-checkout-charge",
+          "outcome": "passed",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "id": "b06-orders-list-for-second-account-is-isolated",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E3",
+              "outcome": "bugs"
+            }
+          ]
+        },
+        {
+          "id": "b06-orders-list-only-signed-in-users-orders",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E3",
+              "outcome": "bugs"
+            }
+          ]
+        },
+        {
+          "id": "b07-password-change-ends-session",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            }
+          ]
+        },
+        {
+          "id": "b08-order-json-body-is-parseable",
+          "outcome": "passed",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "id": "b08-order-json-rejects-invalid-payload",
+          "outcome": "passed",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "id": "b09-confirmation-shows-discounted-order-total",
+          "outcome": "passed",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "id": "b09-confirmation-total-survives-reload",
+          "outcome": "passed",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "id": "b10-checkout-blank-name-rejected",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            }
+          ]
+        },
+        {
+          "id": "b11-invoice-total-includes-express-shipping",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            }
+          ]
+        },
+        {
+          "id": "b11-invoice-total-with-discount-and-shipping",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            }
+          ]
+        },
+        {
+          "id": "b11-invoice-total-without-shipping",
+          "outcome": "passed",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "id": "b12-checkout-failing-payment-is-rejected",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            }
+          ]
+        }
+      ],
+      "generated_not_run": []
+    },
+    {
+      "round": 2,
+      "variant": "b01-charge-100",
+      "kind": "bug",
+      "seconds": 27.6,
+      "process_exit": 2,
+      "scenarios_requested": 3,
+      "run_id": "r-20261223-223104-90b1",
+      "outcome": "bugs",
+      "cost": {
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "eur": 0.0
+      },
+      "blocked": null,
+      "timings": {
+        "inspect": 0.919,
+        "start": 0.655,
+        "ready": 2.227,
+        "fixtures": 0.0,
+        "selftest": 0.288,
+        "prepare": 3.185,
+        "generate": 0.001,
+        "test": 22.35,
+        "aggregate": 0.018,
+        "publish": 0.0
+      },
+      "env": {
+        "image_digest": "sha256:70dfcf4d49feaaeaacd8cbfef1e896d8f5047bfb48b391f4b3034a6a5ac84cc6",
+        "network": "internal"
+      },
+      "revision": {
+        "head": "68f9eb183bca8f307efe7df301ca750ee3ca2f66",
+        "dirty": true,
+        "patch_sha256": "sha256:9803d2c7d675f02c6e63c4df19ead434165dd110b5d961170ac44787e94b4694",
+        "branch": "main"
+      },
+      "scenarios": [
+        {
+          "id": "b01-checkout-charge-rejects-invalid-coupon",
+          "outcome": "passed",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "id": "b01-checkout-charge-with-express-shipping",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            }
+          ]
+        },
+        {
+          "id": "b01-checkout-charge-without-coupon",
+          "outcome": "passed",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        }
+      ],
+      "generated_not_run": []
+    },
+    {
+      "round": 2,
+      "variant": "b02-reload-loses-discount",
+      "kind": "bug",
+      "seconds": 50.7,
+      "process_exit": 2,
+      "scenarios_requested": 3,
+      "run_id": "r-20261223-223132-712d",
+      "outcome": "bugs",
+      "cost": {
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "eur": 0.0
+      },
+      "blocked": null,
+      "timings": {
+        "inspect": 0.935,
+        "start": 0.689,
+        "ready": 1.908,
+        "fixtures": 0.0,
+        "selftest": 0.298,
+        "prepare": 2.906,
+        "generate": 0.0,
+        "test": 45.821,
+        "aggregate": 0.02,
+        "publish": 0.0
+      },
+      "env": {
+        "image_digest": "sha256:70dfcf4d49feaaeaacd8cbfef1e896d8f5047bfb48b391f4b3034a6a5ac84cc6",
+        "network": "internal"
+      },
+      "revision": {
+        "head": "68f9eb183bca8f307efe7df301ca750ee3ca2f66",
+        "dirty": true,
+        "patch_sha256": "sha256:53cca42d63953370bb6f85d7afc7c75178a8f156db70d30ac358d2216e774e7f",
+        "branch": "main"
+      },
+      "scenarios": [
+        {
+          "id": "b02-cart-coupon-persists-after-reload",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            }
+          ]
+        },
+        {
+          "id": "b02-cart-invalid-coupon-rejected",
+          "outcome": "passed",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "id": "b02-product-add-to-cart-updates-cart-count",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        }
+      ],
+      "generated_not_run": []
+    },
+    {
+      "round": 2,
+      "variant": "b03-coupon-case",
+      "kind": "bug",
+      "seconds": 7.5,
+      "process_exit": 0,
+      "scenarios_requested": 1,
+      "run_id": "r-20261223-223222-b8f7",
+      "outcome": "passed",
+      "cost": {
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "eur": 0.0
+      },
+      "blocked": null,
+      "timings": {
+        "inspect": 0.929,
+        "start": 0.498,
+        "ready": 2.023,
+        "fixtures": 0.0,
+        "selftest": 0.29,
+        "prepare": 2.826,
+        "generate": 0.0,
+        "test": 2.798,
+        "aggregate": 0.016,
+        "publish": 0.0
+      },
+      "env": {
+        "image_digest": "sha256:70dfcf4d49feaaeaacd8cbfef1e896d8f5047bfb48b391f4b3034a6a5ac84cc6",
+        "network": "internal"
+      },
+      "revision": {
+        "head": "68f9eb183bca8f307efe7df301ca750ee3ca2f66",
+        "dirty": true,
+        "patch_sha256": "sha256:f32722ae167b08f82cc8e64b3ab7fcc3b074c58501ec8b080a1e44811adf177d",
+        "branch": "main"
+      },
+      "scenarios": [
+        {
+          "id": "b03-coupon-invalid-code-rejected",
+          "outcome": "passed",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        }
+      ],
+      "generated_not_run": []
+    },
+    {
+      "round": 2,
+      "variant": "b04-coupon-eligibility",
+      "kind": "bug",
+      "seconds": 44.9,
+      "process_exit": 2,
+      "scenarios_requested": 2,
+      "run_id": "r-20261223-223230-f6d4",
+      "outcome": "bugs",
+      "cost": {
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "eur": 0.0
+      },
+      "blocked": null,
+      "timings": {
+        "inspect": 0.935,
+        "start": 0.486,
+        "ready": 2.071,
+        "fixtures": 0.0,
+        "selftest": 0.31,
+        "prepare": 2.882,
+        "generate": 0.0,
+        "test": 40.215,
+        "aggregate": 0.017,
+        "publish": 0.0
+      },
+      "env": {
+        "image_digest": "sha256:70dfcf4d49feaaeaacd8cbfef1e896d8f5047bfb48b391f4b3034a6a5ac84cc6",
+        "network": "internal"
+      },
+      "revision": {
+        "head": "68f9eb183bca8f307efe7df301ca750ee3ca2f66",
+        "dirty": true,
+        "patch_sha256": "sha256:9be6bc3eadba53d91064bca9c7f3733c95206acf13e8402deac1c96d7b794cb4",
+        "branch": "main"
+      },
+      "scenarios": [
+        {
+          "id": "b04-coupon-invalid-code-rejected",
+          "outcome": "passed",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            },
+            {
+              "id": "E3",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "id": "b04-coupon-rejected-for-ineligible-items",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E3",
+              "outcome": "bugs"
+            }
+          ]
+        }
+      ],
+      "generated_not_run": []
+    },
+    {
+      "round": 2,
+      "variant": "b05-cart-quantity",
+      "kind": "bug",
+      "seconds": 88.7,
+      "process_exit": 2,
+      "scenarios_requested": 3,
+      "run_id": "r-20261223-223315-4034",
+      "outcome": "bugs",
+      "cost": {
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "eur": 0.0
+      },
+      "blocked": null,
+      "timings": {
+        "inspect": 0.931,
+        "start": 0.473,
+        "ready": 2.085,
+        "fixtures": 0.0,
+        "selftest": 0.322,
+        "prepare": 2.893,
+        "generate": 0.0,
+        "test": 83.972,
+        "aggregate": 0.019,
+        "publish": 0.0
+      },
+      "env": {
+        "image_digest": "sha256:70dfcf4d49feaaeaacd8cbfef1e896d8f5047bfb48b391f4b3034a6a5ac84cc6",
+        "network": "internal"
+      },
+      "revision": {
+        "head": "68f9eb183bca8f307efe7df301ca750ee3ca2f66",
+        "dirty": true,
+        "patch_sha256": "sha256:adabb33c63da2ec4d25b181de9df9cbba8c47b5240cf688dbca41780a67048e8",
+        "branch": "main"
+      },
+      "scenarios": [
+        {
+          "id": "b05-add-same-product-twice-increments-quantity",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            }
+          ]
+        },
+        {
+          "id": "b05-add-same-product-twice-persists-after-reload",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            }
+          ]
+        },
+        {
+          "id": "b05-add-same-product-twice-then-checkout-charge",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            }
+          ]
+        }
+      ],
+      "generated_not_run": []
+    },
+    {
+      "round": 2,
+      "variant": "b06-orders-authorization",
+      "kind": "bug",
+      "seconds": 79.7,
+      "process_exit": 2,
+      "scenarios_requested": 2,
+      "run_id": "r-20261223-223444-335c",
+      "outcome": "bugs",
+      "cost": {
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "eur": 0.0
+      },
+      "blocked": null,
+      "timings": {
+        "inspect": 0.929,
+        "start": 0.493,
+        "ready": 1.923,
+        "fixtures": 0.0,
+        "selftest": 0.303,
+        "prepare": 2.732,
+        "generate": 0.0,
+        "test": 75.146,
+        "aggregate": 0.017,
+        "publish": 0.0
+      },
+      "env": {
+        "image_digest": "sha256:70dfcf4d49feaaeaacd8cbfef1e896d8f5047bfb48b391f4b3034a6a5ac84cc6",
+        "network": "internal"
+      },
+      "revision": {
+        "head": "68f9eb183bca8f307efe7df301ca750ee3ca2f66",
+        "dirty": true,
+        "patch_sha256": "sha256:3f1caadca4378508c5420c3fa49d01c9029a23a461ea9c796b6a99689b523c61",
+        "branch": "main"
+      },
+      "scenarios": [
+        {
+          "id": "b06-orders-list-for-second-account-is-isolated",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E3",
+              "outcome": "bugs"
+            }
+          ]
+        },
+        {
+          "id": "b06-orders-list-only-signed-in-users-orders",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E3",
+              "outcome": "bugs"
+            }
+          ]
+        }
+      ],
+      "generated_not_run": []
+    },
+    {
+      "round": 2,
+      "variant": "b07-session-after-password-change",
+      "kind": "bug",
+      "seconds": 36.3,
+      "process_exit": 2,
+      "scenarios_requested": 1,
+      "run_id": "r-20261223-223603-e1c8",
+      "outcome": "bugs",
+      "cost": {
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "eur": 0.0
+      },
+      "blocked": null,
+      "timings": {
+        "inspect": 0.951,
+        "start": 0.466,
+        "ready": 2.123,
+        "fixtures": 0.0,
+        "selftest": 0.318,
+        "prepare": 2.922,
+        "generate": 0.0,
+        "test": 31.546,
+        "aggregate": 0.016,
+        "publish": 0.0
+      },
+      "env": {
+        "image_digest": "sha256:70dfcf4d49feaaeaacd8cbfef1e896d8f5047bfb48b391f4b3034a6a5ac84cc6",
+        "network": "internal"
+      },
+      "revision": {
+        "head": "68f9eb183bca8f307efe7df301ca750ee3ca2f66",
+        "dirty": true,
+        "patch_sha256": "sha256:cd566b775a388a9f687e0e610657d47ee576f19a82cefe695cc4a532dd1275a9",
+        "branch": "main"
+      },
+      "scenarios": [
+        {
+          "id": "b07-password-change-ends-session",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            }
+          ]
+        }
+      ],
+      "generated_not_run": []
+    },
+    {
+      "round": 2,
+      "variant": "b08-api-invalid-json",
+      "kind": "bug",
+      "seconds": 5.3,
+      "process_exit": 2,
+      "scenarios_requested": 2,
+      "run_id": "r-20261223-223640-8624",
+      "outcome": "bugs",
+      "cost": {
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "eur": 0.0
+      },
+      "blocked": null,
+      "timings": {
+        "inspect": 0.964,
+        "start": 0.493,
+        "ready": 2.012,
+        "fixtures": 0.0,
+        "selftest": 0.288,
+        "prepare": 2.807,
+        "generate": 0.0,
+        "test": 0.652,
+        "aggregate": 0.016,
+        "publish": 0.0
+      },
+      "env": {
+        "image_digest": "sha256:70dfcf4d49feaaeaacd8cbfef1e896d8f5047bfb48b391f4b3034a6a5ac84cc6",
+        "network": "internal"
+      },
+      "revision": {
+        "head": "68f9eb183bca8f307efe7df301ca750ee3ca2f66",
+        "dirty": true,
+        "patch_sha256": "sha256:3332c5d8c6cc535b410256af6f3f4d12a269763462fcde628b47c16eda10c953",
+        "branch": "main"
+      },
+      "scenarios": [
+        {
+          "id": "b08-order-json-body-is-parseable",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            }
+          ]
+        },
+        {
+          "id": "b08-order-json-rejects-invalid-payload",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            }
+          ]
+        }
+      ],
+      "generated_not_run": []
+    },
+    {
+      "round": 2,
+      "variant": "b09-confirmation-price",
+      "kind": "bug",
+      "seconds": 11.5,
+      "process_exit": 0,
+      "scenarios_requested": 2,
+      "run_id": "r-20261223-223645-9742",
+      "outcome": "passed",
+      "cost": {
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "eur": 0.0
+      },
+      "blocked": null,
+      "timings": {
+        "inspect": 0.937,
+        "start": 0.464,
+        "ready": 2.275,
+        "fixtures": 0.0,
+        "selftest": 0.337,
+        "prepare": 3.089,
+        "generate": 0.0,
+        "test": 6.326,
+        "aggregate": 0.018,
+        "publish": 0.0
+      },
+      "env": {
+        "image_digest": "sha256:70dfcf4d49feaaeaacd8cbfef1e896d8f5047bfb48b391f4b3034a6a5ac84cc6",
+        "network": "internal"
+      },
+      "revision": {
+        "head": "68f9eb183bca8f307efe7df301ca750ee3ca2f66",
+        "dirty": true,
+        "patch_sha256": "sha256:b107a7280ac1025fb01f1a4c0101e8c5a855b0799c822da447475ffb2afcf246",
+        "branch": "main"
+      },
+      "scenarios": [
+        {
+          "id": "b09-confirmation-shows-discounted-order-total",
+          "outcome": "passed",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "id": "b09-confirmation-total-survives-reload",
+          "outcome": "passed",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        }
+      ],
+      "generated_not_run": []
+    },
+    {
+      "round": 2,
+      "variant": "b10-empty-name-validation",
+      "kind": "bug",
+      "seconds": 31.3,
+      "process_exit": 2,
+      "scenarios_requested": 1,
+      "run_id": "r-20261223-223656-0a81",
+      "outcome": "bugs",
+      "cost": {
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "eur": 0.0
+      },
+      "blocked": null,
+      "timings": {
+        "inspect": 0.957,
+        "start": 0.487,
+        "ready": 2.02,
+        "fixtures": 0.0,
+        "selftest": 0.303,
+        "prepare": 2.824,
+        "generate": 0.0,
+        "test": 26.637,
+        "aggregate": 0.016,
+        "publish": 0.0
+      },
+      "env": {
+        "image_digest": "sha256:70dfcf4d49feaaeaacd8cbfef1e896d8f5047bfb48b391f4b3034a6a5ac84cc6",
+        "network": "internal"
+      },
+      "revision": {
+        "head": "68f9eb183bca8f307efe7df301ca750ee3ca2f66",
+        "dirty": true,
+        "patch_sha256": "sha256:d42e2bf0553d3d785cff5c7c1e7c5ca27ba7f93905f030395017050fefcdd6a1",
+        "branch": "main"
+      },
+      "scenarios": [
+        {
+          "id": "b10-checkout-blank-name-rejected",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            }
+          ]
+        }
+      ],
+      "generated_not_run": []
+    },
+    {
+      "round": 2,
+      "variant": "b11-shipping-invoice",
+      "kind": "bug",
+      "seconds": 50.3,
+      "process_exit": 2,
+      "scenarios_requested": 3,
+      "run_id": "r-20261223-223728-31e3",
+      "outcome": "bugs",
+      "cost": {
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "eur": 0.0
+      },
+      "blocked": null,
+      "timings": {
+        "inspect": 0.946,
+        "start": 0.517,
+        "ready": 2.013,
+        "fixtures": 0.0,
+        "selftest": 0.302,
+        "prepare": 2.847,
+        "generate": 0.0,
+        "test": 45.595,
+        "aggregate": 0.018,
+        "publish": 0.0
+      },
+      "env": {
+        "image_digest": "sha256:70dfcf4d49feaaeaacd8cbfef1e896d8f5047bfb48b391f4b3034a6a5ac84cc6",
+        "network": "internal"
+      },
+      "revision": {
+        "head": "68f9eb183bca8f307efe7df301ca750ee3ca2f66",
+        "dirty": true,
+        "patch_sha256": "sha256:9c63ddff68f015ffce55c98f0f10208682bb67996043dc8f1fa0614cb5353052",
+        "branch": "main"
+      },
+      "scenarios": [
+        {
+          "id": "b11-invoice-total-includes-express-shipping",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            }
+          ]
+        },
+        {
+          "id": "b11-invoice-total-with-discount-and-shipping",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "bugs"
+            }
+          ]
+        },
+        {
+          "id": "b11-invoice-total-without-shipping",
+          "outcome": "passed",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "passed"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        }
+      ],
+      "generated_not_run": []
+    },
+    {
+      "round": 2,
+      "variant": "b12-payment-error-hidden",
+      "kind": "bug",
+      "seconds": 21.9,
+      "process_exit": 2,
+      "scenarios_requested": 1,
+      "run_id": "r-20261223-223818-2f07",
+      "outcome": "bugs",
+      "cost": {
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "eur": 0.0
+      },
+      "blocked": null,
+      "timings": {
+        "inspect": 0.955,
+        "start": 0.51,
+        "ready": 2.315,
+        "fixtures": 0.0,
+        "selftest": 0.293,
+        "prepare": 3.132,
+        "generate": 0.0,
+        "test": 16.902,
+        "aggregate": 0.017,
+        "publish": 0.0
+      },
+      "env": {
+        "image_digest": "sha256:70dfcf4d49feaaeaacd8cbfef1e896d8f5047bfb48b391f4b3034a6a5ac84cc6",
+        "network": "internal"
+      },
+      "revision": {
+        "head": "68f9eb183bca8f307efe7df301ca750ee3ca2f66",
+        "dirty": true,
+        "patch_sha256": "sha256:d2ff59c1a9b06b0c0f83aeb8cd2b91c515dd7a67732d5e7182bd8ce77436a22b",
+        "branch": "main"
+      },
+      "scenarios": [
+        {
+          "id": "b12-checkout-failing-payment-is-rejected",
+          "outcome": "bugs",
+          "flaky": false,
+          "criteria": [
+            {
+              "id": "E1",
+              "outcome": "bugs"
+            },
+            {
+              "id": "E2",
+              "outcome": "passed"
+            }
+          ]
+        }
+      ],
+      "generated_not_run": []
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+diff --git a/demo/shop/src/pages/api/order.json.ts b/demo/shop/src/pages/api/order.json.ts
+index 539f885..5b77f55 100644
+--- a/demo/shop/src/pages/api/order.json.ts
++++ b/demo/shop/src/pages/api/order.json.ts
+@@ -1,7 +1,7 @@
+ // Synthetic order-status endpoint. There is no order without a valid payload, so the
+ // intended answer is 400 with an error object, never 200 with a body a client cannot parse.
+ export const GET = () =>
+-  new Response(JSON.stringify({ error: 'invalid order payload' }), {
+-    status: 400,
++  new Response('{"order":', {
++    status: 200,
+     headers: { 'content-type': 'application/json' },
+   });

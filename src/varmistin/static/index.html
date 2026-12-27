@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Varmistin</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="#/">Varmistin</a>
+    <nav>
+      <a href="#/" data-nav="runs">Ajot</a>
+      <a href="#/scenarios" data-nav="scenarios">Skenaariot</a>
+      <a href="#/handoffs" data-nav="handoffs">Handoffit</a>
+    </nav>
+    <form id="token-form" class="token">
+      <label for="token">Token</label>
+      <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="Bearer-token">
+      <button type="submit">Tallenna</button>
+    </form>
+  </header>
+  <main id="view" aria-live="polite"></main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
