@@ -175,6 +175,17 @@ def _ensure_runner() -> None:
          timeout=1800)
 
 
+def _prune_old_images(repo: str, keep: str) -> None:
+    """Keep the fresh image and one previous per repo; drop older tags and week-old cache."""
+    listing = _run([DOCKER, "image", "ls", "--format", "{{.Repository}}:{{.Tag}}",
+                    f"varmistin-app-{repo}"], check=False)
+    older = [name for name in listing.stdout.split()
+             if name != keep and name != "<none>:<none>"]
+    if len(older) > 1:
+        _run([DOCKER, "image", "rm", *older[1:]], check=False)
+    _run([DOCKER, "builder", "prune", "--force", "--filter", "until=168h"], check=False)
+
+
 def build(spec: EnvSpec, settings: Settings, ledger) -> dict:
     """Build the app image with its `/deps` layer; cache hit when the fingerprint matches."""
     repo = settings.repo
@@ -231,6 +242,7 @@ def build(spec: EnvSpec, settings: Settings, ledger) -> dict:
         meta_path(settings, spec, fp).parent.mkdir(parents=True, exist_ok=True)
         meta_path(settings, spec, fp).write_text(json.dumps(meta, indent=2) + "\n")
         ledger.env_set(spec.repo, fp, "ready", meta["image_digest"])
+        _prune_old_images(spec.repo, image)
         return dict(meta, cached=False)
     except (ProvisionError, OSError, subprocess.SubprocessError) as exc:
         ledger.env_set(spec.repo, fp, "failed", None)
