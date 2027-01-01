@@ -41,4 +41,4 @@ Varmistin on itse hostattu QA- ja verifiointityökalu itsenäiselle verkostolle:
 
 | date | decision | because |
 |---|---|---|
-| 2027-01-01 | ISA luotiin luonnoksena README:stä ja design 10–15:stä | ensimmäinen ISA varmistimelle; L3 ja L1 odottavat omistajan vahvistusta |
+| 2027-01-01 | L3 ja L1 vahvistettu omistajan suunnaksi | ISA luotiin luonnoksena README:stä ja design 10–15:stä; omistaja kuittasi suunnan ("oikean suuntaisia") |
