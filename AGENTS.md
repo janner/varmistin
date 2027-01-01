@@ -8,6 +8,13 @@ Varmistin on agenttinen QA- ja verifiointialusta. Lue ennen muutoksia `README.md
 - `make claims`
 - `make converge` (selainajot + evidence-tarkistus)
 
+## Varmistin-sääntö
+
+Kun olet muuttanut koodia tai väität tehtävän valmiiksi, aja `varmistin verify --json`.
+Valmis = muutokseen liittyvät skenaariot `passed` ja jokaisella kriteerillä on todiste.
+`blocked`, `blockers`, `inconclusive`, `skipped` eivät ole valmis. Liitä raporttiin run_id.
+Korjatessasi bugia aja sama skenaario uudelleen.
+
 ## Säännöt
 
 - Ei pushia ilman erillistä lupaa. Ei salaisuuksia koodiin, lokiin eikä evidenceen.
