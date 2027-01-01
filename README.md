@@ -170,7 +170,7 @@ docs/                 design 10-15, implementation plan, measurement reports, bl
 
 ## Documentation
 
-English README; the design and phase documents are in Finnish.
+English README; the design documents are in Finnish.
 
 - `docs/20-implementation-plan.md` — phases, risks, definition of done
 - `docs/design/10-15` — architecture, data model, generation and judging, environment,
@@ -179,7 +179,6 @@ English README; the design and phase documents are in Finnish.
 - `docs/architecture.svg` — the diagram above, full size
 - `docs/demo.md` — the 2 min demo shot list and narration
 - `docs/blog-draft.md` — blog/LinkedIn draft (FI and EN), numbers to be filled after measurement
-- `docs/release-checklist.md` — what is published, secret scan, licence draft
 - `docs/verification-doctrine.md` — the nine verification rules and how varmistin enforces them (Finnish)
-- `docs/30-…`, `docs/31-…`, `docs/32-…`, `docs/33-…` — phase results and deviations
+- `ISA.md` — the project's ideal state and done criteria (Finnish)
 - `PREMISE.md` — assumptions and open decisions
